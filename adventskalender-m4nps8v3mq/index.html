@@ -493,10 +493,15 @@
     meldung.textContent = '';
     if(li.classList.contains('ist-offen')){ zeigen(t); return; }
     li.classList.add('ist-offen');
+    knarzen(t);
     merken(t);
     funkeln(li);
     setTimeout(function(){ zeigen(t); }, ruhig() ? 0 : 900);
   }
+
+  // ---------- Türknarzen beim Aufgehen (Mareike 25.11.2026: „wenn du aufs Türchen klickst“, jede Tür ein anderes Geräusch) ----------
+  var KNARZ = [1, 2, 3, 4].map(function(n){ var a = new Audio('tuer-' + n + '.mp3'); a.preload = 'auto'; a.volume = 0.6; return a; });
+  function knarzen(t){ try { var k = KNARZ[(t - 1) % KNARZ.length]; k.currentTime = 0; var p = k.play(); if(p && p.catch) p.catch(function(){}); } catch(e){} }
 
   // ---------- Türchen anzeigen ----------
   var dlg = document.getElementById('tuer-dialog');
