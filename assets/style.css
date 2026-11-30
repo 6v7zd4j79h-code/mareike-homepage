@@ -1381,3 +1381,19 @@ html nav.pages .dd-knopf::after{ border-color:var(--akz); }
 html .dd.ist-aktiv > .dd-knopf{ text-decoration-color:var(--akz); text-decoration-thickness:2px; }
 html nav.pages > a:hover, html nav.pages > a[aria-current="page"]{ text-decoration:underline; text-decoration-color:var(--akz); text-decoration-thickness:2px; text-underline-offset:7px; }
 html .kl-d{ color:var(--akz); }
+
+/* ── Lebendige Elemente (30.11.2026, Vorbild: Hinweis-Pille, Marker, Countdown, Sprechblase) ── */
+.hinweis-pille{display:inline-flex;align-items:center;gap:0.45rem;margin:0 0 1.1rem;padding:0.45rem 1rem;border:1px solid var(--line-strong);border-radius:999px;background:var(--bg);color:var(--ink);font-size:0.875rem;text-decoration:none;transition:transform .3s ease, box-shadow .3s ease}
+.hinweis-pille:hover,.hinweis-pille:focus-visible{transform:translateY(-2px);box-shadow:var(--shadow)}
+.funkel{color:var(--accent);display:inline-block;animation:funkeln 2.4s ease-in-out infinite}
+@keyframes funkeln{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.35) rotate(25deg)}}
+.marker{background-image:linear-gradient(transparent 62%, rgba(120,134,100,.35) 62%, rgba(120,134,100,.35) 92%, transparent 92%);background-repeat:no-repeat;background-size:0% 100%;transition:background-size 1.4s ease .2s}
+.marker.an{background-size:100% 100%}
+html[data-bewegung="reduziert"] .marker{background-size:100% 100%}
+.countdown{margin:0 0 1rem;font-size:0.95rem;letter-spacing:.02em}
+.countdown b{display:inline-block;min-width:2ch;font-variant-numeric:tabular-nums;font-size:1.25rem;padding:0.15rem 0.35rem;margin:0 0.1rem;border-radius:6px;background:rgba(255,255,255,.12)}
+.blase{position:fixed;right:1rem;bottom:1rem;z-index:150;display:flex;align-items:center;gap:0.6rem;opacity:0;transform:translateY(20px);transition:opacity .5s ease, transform .5s ease;pointer-events:none;visibility:hidden}
+.blase.zeigen{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+.blase a{background:var(--bg);color:var(--ink);border:1px solid var(--line-strong);border-radius:999px;padding:0.55rem 1rem;font-size:0.9rem;text-decoration:none;box-shadow:var(--shadow)}
+.blase-bild{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--bg);box-shadow:var(--shadow)}
+@media (max-width:600px){ .blase{right:0.75rem;bottom:0.75rem} .blase a{font-size:0.85rem;padding:0.5rem 0.85rem} }

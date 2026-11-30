@@ -493,3 +493,41 @@ window.REQUIRED_CODE_ERROR_MESSAGE = 'Wähle bitte einen Ländervorwahl aus.';
     } catch(err){}
   }, true);
 })();
+
+// Lebendige Elemente (30.11.2026): Marker, Countdown, Sprechblase.
+(function(){
+  var marker = document.querySelectorAll('.marker');
+  if(marker.length){
+    if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('an'); io.unobserve(e.target); } });
+      }, {threshold:0.6});
+      marker.forEach(function(m){ io.observe(m); });
+    } else marker.forEach(function(m){ m.classList.add('an'); });
+  }
+
+  // Countdown bis zum nächsten Türchen (6:30 Uhr, wenn die Mail rausgeht)
+  var cd = document.getElementById('countdown');
+  if(cd){
+    var jahr = parseInt(cd.getAttribute('data-jahr'), 10);
+    var pille = document.getElementById('pille-text');
+    var zwei = function(n){ return (n < 10 ? '0' : '') + n; };
+    var ticken = function(){
+      var jetzt = new Date(), nr = 0, wann = null;
+      for(var t = 1; t <= 24; t++){
+        var d = new Date(jahr, 11, t, 6, 30);
+        if(d > jetzt){ nr = t; wann = d; break; }
+      }
+      if(!wann){ cd.hidden = true; if(pille) pille.textContent = 'Alle 24 Türchen sind offen'; return; }
+      var s = Math.max(0, Math.floor((wann - jetzt)/1000));
+      cd.innerHTML = 'Türchen ' + nr + ' geht auf in <b>' + zwei(Math.floor(s/3600)) + '</b>:<b>' + zwei(Math.floor(s%3600/60)) + '</b>:<b>' + zwei(s%60) + '</b>';
+      cd.hidden = false;
+      if(pille) pille.textContent = nr === 1 ? 'Morgen früh geht das erste Türchen auf' : (nr === 2 ? 'Türchen 1 ist offen' : 'Türchen 1 bis ' + (nr - 1) + ' sind offen');
+    };
+    ticken(); setInterval(ticken, 1000);
+  }
+
+  // Sprechblase unten rechts, kommt nach 12 Sekunden
+  var blase = document.getElementById('blase');
+  if(blase) setTimeout(function(){ blase.classList.add('zeigen'); }, 12000);
+})();
