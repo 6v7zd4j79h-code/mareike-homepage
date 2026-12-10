@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Du bist dabei · Abend zum Jahresende | Mareike Krohnen</title>
+<meta name="description" content="Ein Abend zum Jahresende mit Mareike Krohnen. Dienstag, 29.12., 19 Uhr, online über Zoom und kostenlos. Raum für alles, was dieses Jahr keinen Platz hatte.">
+<!-- Abend zum Jahresende 29.12.2026: nicht im Menü, nicht in der Sitemap, nicht bei Google. Erreichbar über /links/ und ManyChat ABEND26. -->
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://mareikekrohnen.de/abend/danke/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Was darf gehen, was darf bleiben">
+<meta property="og:description" content="Ein Abend zum Jahresende. Di 29.12., 19 Uhr, online, ein Geschenk von mir.">
+<meta property="og:url" content="https://mareikekrohnen.de/abend/danke/">
+<meta property="og:image" content="https://mareikekrohnen.de/assets/media/abend-augenzu.jpg">
+<meta property="og:locale" content="de_DE">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/icons/favicon-16.png">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#26332B">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+  /* Abend zum Jahresende: Homepage-Look (Creme, Salbei, Dunkelgrün im Wechsel), plus Kerze und Lichter */
+  .abend .marker{ background-image:linear-gradient(transparent 60%, rgba(212,154,128,.38) 60%, rgba(212,154,128,.38) 92%, transparent 92%); }
+  .ab-hero .unterzeile{ font-family:"Cormorant Garamond", Georgia, serif; font-style:italic; font-size:clamp(1.2rem,3.4vw,1.5rem); line-height:1.45; max-width:30rem; margin:0 auto; }
+  .ab-hero .script{ color:var(--accent); }
+  .ab-hero .wann{ font-family:"Jost", sans-serif; font-size:.9375rem; color:var(--muted); margin:0; }
+  .ab-hero .btn{ margin-top:6px; }
+  .ab-hero{ padding-top:clamp(18px,4vw,40px); }
+  /* Baum oben: kein Oval, Ränder laufen nach allen Seiten weich aus, blendet sanft ein */
+  .ab-gemalt-foto{ width:62%; max-width:15rem; margin:0 auto 4px; aspect-ratio:1/1; }
+  .ab-gemalt-foto img{ width:100%; height:100%; object-fit:cover; object-position:50% 50%; display:block;
+    -webkit-mask-image:linear-gradient(to right, transparent 0%, #000 28%, #000 72%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 24%, #000 70%, transparent 100%);
+    -webkit-mask-composite:source-in; mask-image:linear-gradient(to right, transparent 0%, #000 28%, #000 72%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 24%, #000 70%, transparent 100%); mask-composite:intersect;
+    filter:saturate(.85) contrast(.95) brightness(1.03);
+    animation:aufmalen 3.6s ease .2s both; }
+  @keyframes aufmalen{ 0%{ opacity:0; filter:blur(12px) saturate(.5) brightness(1.12); transform:scale(1.04); } 100%{ opacity:1; filter:blur(0) saturate(.85) contrast(.95) brightness(1.03); transform:none; } }
+  html[data-bewegung="reduziert"] .ab-gemalt-foto img{ animation:none; }
+  @media (prefers-reduced-motion: reduce){ .ab-gemalt-foto img{ animation:none; } }
+  /* Motiv oben (Auswahl per ?motiv=tuer|fenster|mistel) */
+  .ab-motiv{ width:min(13rem,56vw); margin:0 auto 2px; }
+  .ab-motiv .motiv{ width:100%; height:auto; display:none; overflow:visible; }
+  .ab-motiv .motiv.an{ display:block; }
+  .ab-motiv.vergleich{ width:100%; max-width:40rem; display:grid; grid-template-columns:repeat(3,1fr); gap:4px; counter-reset:m; }
+  .ab-motiv.vergleich .m-name{ font-family:"Jost",sans-serif; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); text-align:center; margin-top:4px; }
+  .ab-motiv .glow{ animation:schein 6s ease-in-out infinite; transform-box:fill-box; transform-origin:50% 50%; }
+  .ab-motiv .fl{ transform-box:fill-box; transform-origin:50% 100%; animation:flackern 3s ease-in-out infinite; }
+  .ab-motiv .flocken circle{ animation:flocke 6s linear infinite; } .ab-motiv .flocken circle:nth-child(2n){ animation-delay:-2.4s; } .ab-motiv .flocken circle:nth-child(3n){ animation-delay:-4s; animation-duration:7.5s; }
+  @keyframes flocke{ 0%{ transform:translateY(-14px); opacity:0; } 20%{ opacity:.9; } 100%{ transform:translateY(30px); opacity:0; } }
+  .ab-motiv .schwing{ transform-box:view-box; transform-origin:110px 6px; animation:schwingen 7s ease-in-out infinite; }
+  @keyframes schwingen{ 0%,100%{ transform:rotate(-1.6deg); } 50%{ transform:rotate(1.6deg); } }
+  html[data-bewegung="reduziert"] .ab-motiv *{ animation:none !important; }
+  @media (prefers-reduced-motion: reduce){ .ab-motiv *{ animation:none !important; } }
+  .tee-bild{ width:min(11rem,46vw); height:auto; display:block; margin:0 auto 2px; overflow:visible; }
+  .tee-bild .schein{ animation:schein 6s ease-in-out infinite; transform-box:fill-box; transform-origin:50% 50%; }
+  .tee-bild .dampf{ stroke-dasharray:60 200; animation:dampf 4.5s ease-in-out infinite; }
+  .tee-bild .d2{ animation-delay:-1.5s; } .tee-bild .d3{ animation-delay:-3s; }
+  @keyframes dampf{ 0%{ stroke-dashoffset:60; opacity:0; transform:translateY(6px); } 30%{ opacity:.9; } 100%{ stroke-dashoffset:-90; opacity:0; transform:translateY(-10px); } }
+  html[data-bewegung="reduziert"] .tee-bild *{ animation:none !important; }
+  @media (prefers-reduced-motion: reduce){ .tee-bild *{ animation:none !important; } }
+  .ab-gemalt{ display:block; width:108%; max-width:40rem; height:auto; margin:0 auto -4px; }
+  .ab-gemalt .g-sterne circle{ animation:funkeln 4s ease-in-out infinite; }
+  .ab-gemalt .g-sterne circle:nth-child(2n){ animation-delay:-1.6s; } .ab-gemalt .g-sterne circle:nth-child(3n){ animation-delay:-2.7s; animation-duration:5.2s; }
+  .ab-gemalt .g-sonne{ animation:schein 7s ease-in-out infinite; transform-box:fill-box; transform-origin:50% 50%; }
+  .ab-gemalt .g-flamme{ transform-box:fill-box; transform-origin:50% 100%; animation:flackern 3s ease-in-out infinite; }
+  .ab-gemalt .g-glimmen{ animation:schein 4s ease-in-out infinite; transform-box:fill-box; transform-origin:50% 50%; }
+  @keyframes funkeln{ 0%,100%{ opacity:.9; } 50%{ opacity:.25; } }
+  html[data-bewegung="reduziert"] .ab-gemalt *{ animation:none !important; }
+  @media (prefers-reduced-motion: reduce){ .ab-gemalt *{ animation:none !important; } }
+
+  /* Bilder ohne harte Kante: laufen weich in die Fläche aus */
+  .ab-bild{ display:block; width:100%; max-width:30rem; margin:8px auto 36px; aspect-ratio:4/5; object-fit:cover;
+    -webkit-mask-image:radial-gradient(closest-side at 50% 48%, #000 50%, transparent 100%);
+            mask-image:radial-gradient(closest-side at 50% 48%, #000 50%, transparent 100%); }
+  .ab-bild.breit{ aspect-ratio:4/3; max-width:38rem; margin:4px auto 30px;
+    -webkit-mask-image:radial-gradient(closest-side, #000 40%, transparent 100%);
+            mask-image:radial-gradient(closest-side, #000 40%, transparent 100%); }
+  .ab-gross{ font-family:"Cormorant Garamond", Georgia, serif; font-style:italic; font-size:clamp(1.45rem,4.4vw,1.85rem) !important; line-height:1.38 !important; }
+  .ab-fragen{ font-family:"Cormorant Garamond", Georgia, serif; font-size:clamp(1.35rem,4vw,1.7rem) !important; line-height:1.42 !important; text-align:center; }
+
+  /* Dunkelgrüner Streifen: Kerze, Schnee, Lichter */
+  .ab-lichter{ position:relative; overflow:hidden; text-align:center; padding-block:clamp(48px,8vw,80px); }
+  .ab-lichter .wrap{ max-width:38rem; position:relative; z-index:2; }
+  .ab-lichter h2{ font-weight:300; font-size:clamp(1.6rem,4.6vw,2.2rem); margin:4px 0 6px; color:var(--on-deep); }
+  .ab-lichter .leise{ font-family:"Jost", sans-serif; font-size:.9375rem; color:var(--on-deep-muted); margin:0 0 24px; }
+  .kerze-bild{ width:min(6.5rem,28vw); height:auto; display:block; margin:0 auto 6px; overflow:visible; }
+  .kerze-bild .flamme{ transform-box:fill-box; transform-origin:50% 100%; animation:flackern 3.4s ease-in-out infinite; }
+  .kerze-bild .schein{ animation:schein 5s ease-in-out infinite; transform-box:fill-box; transform-origin:50% 50%; }
+  @keyframes flackern{ 0%,100%{ transform:scale(1,1) rotate(0); } 30%{ transform:scale(.93,1.07) rotate(-3deg); } 60%{ transform:scale(1.05,.95) rotate(2deg); } }
+  @keyframes schein{ 0%,100%{ opacity:.85; transform:scale(1); } 50%{ opacity:1; transform:scale(1.08); } }
+  .ab-schnee{ position:absolute; inset:0; pointer-events:none; z-index:1; }
+  .ab-schnee i{ position:absolute; top:-12px; width:var(--g); height:var(--g); border-radius:50%; background:#fff; opacity:.7; animation:fallen var(--d) linear infinite; animation-delay:var(--v); }
+  @keyframes fallen{ to{ transform:translate(var(--x),110vh); } }
+  .lichter{ display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-end; gap:16px 18px; min-height:9rem; }
+  .licht{ font:inherit; font-family:"Cormorant Garamond", Georgia, serif; font-style:italic; font-size:clamp(1.3rem,4.2vw,1.55rem); color:var(--on-deep); background:none; border:none; padding:.3rem .55rem; cursor:pointer; display:inline-flex; align-items:flex-end; gap:.55rem; transition:transform .3s ease; text-shadow:0 0 18px rgba(242,196,107,.18); }
+  .licht:nth-child(2){ margin-top:.9rem; } .licht:nth-child(3){ margin-left:1.2rem; } .licht:nth-child(4){ margin-top:.6rem; } .licht:nth-child(5){ margin-right:1.5rem; } .licht:nth-child(6){ margin-top:.4rem; }
+  .licht:hover{ transform:translateY(-3px); }
+  .licht:focus-visible{ outline:2px solid #F6F2EA; outline-offset:3px; }
+  /* kleine Kerze im Kärtchen: Docht, Flamme, Rauch */
+  .kz{ position:relative; width:.7rem; height:1.25rem; flex:none; margin-bottom:.25rem; }
+  .kz::before{ content:""; position:absolute; left:50%; bottom:0; width:2px; height:.32rem; margin-left:-1px; background:#C9CFBF; border-radius:1px; }
+  .kz i{ position:absolute; left:50%; bottom:.26rem; width:.55rem; height:.85rem; margin-left:-.275rem; border-radius:50% 50% 50% 50% / 62% 62% 38% 38%;
+    background:radial-gradient(ellipse at 50% 75%, #FFF6DC 0 22%, #F7CD6E 45%, #E8963F 100%); box-shadow:0 0 10px 3px rgba(242,196,107,.65), 0 -2px 16px 4px rgba(242,196,107,.3);
+    transform-origin:50% 100%; animation:kz-flackern 2.6s ease-in-out infinite; }
+  .licht:nth-child(2n) .kz i{ animation-duration:3.1s; animation-delay:-.8s; }
+  .licht:nth-child(3n) .kz i{ animation-duration:2.2s; animation-delay:-1.4s; }
+  @keyframes kz-flackern{ 0%,100%{ transform:scale(1,1) rotate(0); } 25%{ transform:scale(.92,1.08) rotate(-4deg); } 55%{ transform:scale(1.06,.94) rotate(3deg); } 80%{ transform:scale(.97,1.04) rotate(-1deg); } }
+  .kz b{ position:absolute; left:50%; bottom:.3rem; width:.5rem; height:1.4rem; margin-left:-.25rem; border-radius:50%; opacity:0;
+    background:radial-gradient(ellipse at 50% 80%, rgba(220,222,212,.6), rgba(220,222,212,0) 70%); filter:blur(1.5px); }
+  .licht.aus{ pointer-events:none; }
+  .licht.aus .kz i{ animation:kz-aus .45s ease-out forwards; }
+  .licht.aus .kz b{ animation:kz-rauch 2.2s ease-out .15s forwards; }
+  .licht.aus{ animation:kz-matt 2.4s ease-in .9s forwards; }
+  @keyframes kz-aus{ 0%{ transform:scale(1) rotate(0); opacity:1; } 40%{ transform:scale(.7,1.25) rotate(18deg) translateX(2px); opacity:.8; } 100%{ transform:scale(.1,.2) rotate(30deg); opacity:0; } }
+  @keyframes kz-rauch{ 0%{ opacity:0; transform:translateY(0) scale(.6); } 20%{ opacity:.9; } 100%{ opacity:0; transform:translate(6px,-2.6rem) scale(1.6,2.2); } }
+  @keyframes kz-matt{ 0%{ opacity:1; filter:blur(0); } 100%{ opacity:0; filter:blur(3px); transform:translateY(-6px) scale(.97); } }
+  .ab-lichter .danach{ font-family:"Cormorant Garamond", Georgia, serif; font-style:italic; font-size:clamp(1.6rem,5.2vw,2.1rem); line-height:1.3; margin:26px auto 0; min-height:2.6em; max-width:26rem; color:#F2C46B; text-shadow:0 0 22px rgba(242,196,107,.35); }
+  .ab-lichter .danach.neu{ animation:satz-da .9s ease both; }
+  @keyframes satz-da{ from{ opacity:0; transform:translateY(8px); filter:blur(2px); } to{ opacity:1; transform:none; filter:none; } }
+  .ab-lichter .nochmal{ font-family:"Jost", sans-serif; font-size:.875rem; background:none; border:none; color:var(--on-deep-muted); text-decoration:underline; cursor:pointer; }
+
+  .ab-vorweg{ font-size:1.0625rem !important; line-height:1.7 !important; margin-bottom:34px; padding:22px 24px !important; border-radius:22px 28px 20px 26px !important; background:#C9D4BE !important; color:#27332C !important; }
+  /* aus dem Nebel: erst unscharf und blass, dann langsam klar */
+  [data-auf][data-langsam]{ opacity:0; filter:blur(16px); transform:scale(1.03); transition:opacity 2.6s ease, filter 3.2s ease, transform 3.2s ease; }
+  [data-auf][data-langsam].da{ opacity:1; filter:blur(0); transform:none; }
+  .ab-luftig{ gap:30px !important; line-height:1.8; }
+  .ab-luftig .ab-fragen{ margin:22px 0; padding:30px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); line-height:1.5 !important; }
+  .ab-danke{ text-align:center; padding:6px 0 10px; }
+  .ab-danke p{ text-align:center; }
+  .ab-danke-mistel{ width:min(9.5rem,42vw); margin:0 auto 4px; }
+  .ab-danke-tuer{ width:min(17rem,72vw); margin:56px auto 0; }
+  .ab-raum .prose{ text-align:center; margin-inline:auto; line-height:1.8; }
+  .ab-raum-liste{ list-style:none; padding:0; margin:26px auto 0; max-width:30rem; display:grid; gap:18px; }
+  .ab-raum-liste li{ display:grid; grid-template-columns:16px 1fr; gap:14px; align-items:baseline; font-family:"Cormorant Garamond",serif; font-style:italic; font-size:1.25rem; line-height:1.45; color:var(--on-deep, #F1EDE2); }
+  .ab-raum-liste .pkt{ width:9px; height:9px; border-radius:50%; background:#F2C46B; box-shadow:0 0 10px 3px rgba(242,196,107,.45); transform:translateY(-2px); }
+  .ab-raum-link{ text-align:center; margin-top:26px; }
+  .ab-termin{ text-align:center; max-width:420px; margin:0 auto 26px; font-size:.95rem; }
+  .ab-ich{ display:flex; gap:16px; align-items:center; margin-top:34px; text-align:left; }
+  .ab-ich img{ width:4.2rem; height:4.2rem; border-radius:50%; object-fit:cover; flex:none; }
+  .ab-ich p{ margin:0; font-size:1.0625rem; line-height:1.55; }
+
+  html[data-bewegung="reduziert"] .kerze-bild .flamme, html[data-bewegung="reduziert"] .kerze-bild .schein{ animation:none; }
+  html[data-bewegung="reduziert"] .ab-schnee{ display:none; }
+  html[data-bewegung="reduziert"] .kz i, html[data-bewegung="reduziert"] .kz b{ animation:none !important; } html[data-bewegung="reduziert"] .licht.aus .kz i{ opacity:0; }
+  @media (prefers-reduced-motion: reduce){ .kerze-bild .flamme, .kerze-bild .schein{ animation:none; } .ab-schnee{ display:none; } .kz i{ animation:none; } .licht.aus .kz i{ animation:none; opacity:0; } .licht.aus .kz b{ animation:none; } }
+  [data-auf]{ opacity:0; transform:translateY(18px); transition:opacity .9s ease, transform .9s ease; }
+  [data-auf].da{ opacity:1; transform:none; }
+  html[data-bewegung="reduziert"] [data-auf]{ opacity:1; transform:none; filter:none; transition:none; }
+  @media (prefers-reduced-motion: reduce){ [data-auf]{ opacity:1; transform:none; transition:none; } }
+</style>
+</head>
+<body data-basis="../../">
+<a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a>
+<header class="site">
+  <div class="wrap header-row">
+    <a class="brandmark" aria-label="Mareike Krohnen, Rooted Feminine — Startseite" href="../../">
+      <img src="../../assets/media/c72e1082ad.png" alt="" aria-hidden="true">
+      <span class="word">Mareike Krohnen</span>
+    </a>
+    <nav class="pages" aria-label="Hauptnavigation">
+      <div class="dd ist-aktiv">
+        <button class="dd-knopf" type="button" aria-expanded="false" aria-controls="menue-rooted">Rooted Feminine</button>
+        <div class="dd-flaeche" id="menue-rooted"><a class="kl" href="../../breathing-bones/"><span class="kl-t">Breathing Bones</span><span class="kl-d">Für dich allein · 12 Monate</span><span class="kl-s">Wenn alles zu viel ist, atmest du mit mir. Meine Stimme ist da, wann immer du sie brauchst.</span></a><a class="kl" href="../../tarot/"><span class="kl-t">Rooted Tarot</span><span class="kl-d">3 Ziehungen · 90 Tage · 12,99 €</span><span class="kl-s">Drei Ziehungen, die aufeinander aufbauen. Du nimmst dir die Zeit, die du brauchst.</span></a><a class="kl" href="../../lenormand/"><span class="kl-t">Rooted Lenormand</span><span class="kl-d">3 Ziehungen · 90 Tage · 12,99 €</span><span class="kl-s">Drei Ziehungen mit den Lenormand-Karten, die aufeinander aufbauen.</span></a><a class="kl" href="../../breathwork/" aria-current="page"><span class="kl-t">Breathwork live</span><span class="kl-d">In der Gruppe · über Zoom</span><span class="kl-s">Eine transformative Session. Wir gehen gemeinsam tiefer, als es eine App je kann.</span></a><a class="kl" href="../../premium-begleitung/"><span class="kl-t">Begleitung 1:1</span><span class="kl-d">Kennenlern-Call kostenlos · dann 12 Wochen</span><span class="kl-s">Wir fangen mit einem Gespräch an. Und wenn es sich richtig anfühlt, gehen wir zwölf Wochen zusammen.</span></a><a class="kl" href="../../mehr-raum/"><span class="kl-t">Mehr Raum im Alltag</span><span class="kl-d">Mit KI · gerade in Erprobung</span><span class="kl-s">Du bleibst du. Wir schauen gemeinsam, wo dich KI entlasten kann, damit wieder Platz für dich ist.</span></a></div>
+      </div>
+      <a href="../../ueber-mich/">Über mich</a>
+      <div class="dd">
+        <button class="dd-knopf" type="button" aria-expanded="false" aria-controls="menue-ankommen">Zum Ankommen</button>
+        <div class="dd-flaeche" id="menue-ankommen"><a class="kl" href="../../funktionsmodus-test/"><span class="kl-t">Selbsttest</span><span class="kl-d">Ein paar Minuten</span><span class="kl-s">Wie geht es dir gerade wirklich? Der Test zeigt dir, wo du im Moment stehst.</span></a><a class="kl" href="../../audio-optin/"><span class="kl-t">Atem als Werkzeug</span><span class="kl-d">Zum Anhören</span><span class="kl-s">Für die Momente, in denen du nur noch im Kopf bist. Damit du wieder spürst, dass dein Körper da ist.</span></a><a class="kl" href="../../podcast/"><span class="kl-t">Podcast</span><span class="kl-d">Zum Nebenbei-Hören</span><span class="kl-s">Geschichten aus meinem Alltag. Und einmal im Monat eine Breathwork-Session.</span></a><a class="kl" href="../../brand-your-voice/"><span class="kl-t">Brand your Voice</span><span class="kl-d">Der Guide</span><span class="kl-s">Wie du deiner KI beibringst, so zu schreiben, wie du sprichst. Posts und Mails werden leichter, und sie klingen trotzdem nach dir.</span></a></div>
+      </div>
+      <a href="../../kontakt/">Kontakt</a>
+    </nav>
+    <div class="header-aktionen">
+      <button class="sound-toggle" id="bg-music-toggle" type="button" aria-pressed="false" aria-label="Hintergrundmusik abspielen">
+      <svg id="bg-music-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9v6h4l5 5V4L8 9H4Z"></path>
+        <path d="M16 9l5 6M21 9l-5 6"></path>
+      </svg>
+      <svg id="bg-music-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;">
+        <path d="M4 9v6h4l5 5V4L8 9H4Z"></path>
+        <path d="M16.5 8.5a5 5 0 0 1 0 7"></path>
+        <path d="M19 6a8.5 8.5 0 0 1 0 12"></path>
+      </svg>
+    </button>
+    <button class="ansicht-toggle" id="ansicht-toggle" type="button" aria-expanded="false" aria-controls="ansicht-panel" aria-label="Darstellung anpassen, Schrift und Kontrast">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"></path>
+        <circle cx="12" cy="12" r="2.6"></circle>
+      </svg>
+    </button>
+    </div>
+    <div class="ansicht-panel" id="ansicht-panel" hidden>
+      <p class="ansicht-titel">Darstellung</p>
+      <div class="ansicht-zeile">
+        <span id="lbl-schrift">Schriftgr&ouml;&szlig;e</span>
+        <span class="ansicht-knoepfe" role="group" aria-labelledby="lbl-schrift">
+          <button type="button" data-schrift="normal" aria-pressed="true">Normal</button>
+          <button type="button" data-schrift="gross" aria-pressed="false">Gro&szlig;</button>
+          <button type="button" data-schrift="groesser" aria-pressed="false">Sehr gro&szlig;</button>
+        </span>
+      </div>
+      <div class="ansicht-zeile">
+        <span id="lbl-kontrast">St&auml;rkerer Kontrast</span>
+        <span class="ansicht-knoepfe" role="group" aria-labelledby="lbl-kontrast">
+          <button type="button" data-kontrast="aus" aria-pressed="true">Aus</button>
+          <button type="button" data-kontrast="hoch" aria-pressed="false">An</button>
+        </span>
+      </div>
+      <div class="ansicht-zeile">
+        <span id="lbl-bewegung">Bewegung reduzieren</span>
+        <span class="ansicht-knoepfe" role="group" aria-labelledby="lbl-bewegung">
+          <button type="button" data-bewegung="normal" aria-pressed="true">Aus</button>
+          <button type="button" data-bewegung="reduziert" aria-pressed="false">An</button>
+        </span>
+      </div>
+      <p class="ansicht-hinweis">Die Einstellung bleibt in deinem Browser gespeichert. Es werden keine Daten an mich oder Dritte &uuml;bertragen.</p>
+    </div>
+  </div>
+</header>
+
+<main id="inhalt" tabindex="-1" class="abend">
+  <section class="page is-active" id="page-abend-danke">
+    <div class="band cream">
+      <div class="wrap page-hero ab-hero" style="text-align:center;">
+        <div class="ab-motiv ab-danke-mistel"><svg class="motiv motiv-mistel an" viewBox="0 0 220 220" role="img" aria-label="Gezeichneter Mistelzweig mit weißen Beeren, an einem schmalen Band aufgehängt">
+  <defs>
+    <radialGradient id="bm-schein"><stop offset="0" stop-color="#FFE9B0" stop-opacity=".42"/><stop offset=".55" stop-color="#F2C46B" stop-opacity=".14"/><stop offset="1" stop-color="#F2C46B" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bm-blatt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8BE84"/><stop offset=".6" stop-color="#97A06A"/><stop offset="1" stop-color="#7C8656"/></linearGradient>
+    <radialGradient id="bm-beere" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FFFFFA"/><stop offset=".65" stop-color="#F1EEDC"/><stop offset="1" stop-color="#CFCBB0"/></radialGradient>
+  </defs>
+  <circle class="glow" cx="110" cy="124" r="92" fill="url(#bm-schein)"/>
+  <path d="M110 6 V58" stroke="#D49A80" stroke-width="1.6"/>
+  <g class="schwing">
+    <path d="M110 58 c-10 -8 -20 -6 -18 0 c2 5 12 4 18 0 c6 4 16 5 18 0 c2 -6 -8 -8 -18 0 Z" fill="#D49A80"/>
+    <path d="M108 60 l-6 14 M112 60 l6 13" stroke="#D49A80" stroke-width="2" stroke-linecap="round"/>
+    <path d="M110.0 58.0 Q109.3 73.0 110.0 88.0" stroke="#8C9466" stroke-width="3.9" stroke-linecap="round" fill="none"/><circle cx="110.0" cy="88.0" r="2.5" fill="#9AA06E"/><path d="M110.0 88.0 Q102.7 98.7 98.9 109.4" stroke="#8C9466" stroke-width="3.0" stroke-linecap="round" fill="none"/><circle cx="98.9" cy="109.4" r="2.0" fill="#9AA06E"/><path d="M98.9 109.4 Q89.2 114.2 83.0 119.0" stroke="#8C9466" stroke-width="2.1" stroke-linecap="round" fill="none"/><circle cx="83.0" cy="119.0" r="1.5" fill="#9AA06E"/><path d="M83.0 119.0 Q76.0 119.0 69.6 119.0" stroke="#8C9466" stroke-width="1.2" stroke-linecap="round" fill="none"/><circle cx="69.6" cy="119.0" r="1.0" fill="#9AA06E"/><path d="M83.0 119.0 Q80.2 125.0 76.7 130.9" stroke="#8C9466" stroke-width="1.2" stroke-linecap="round" fill="none"/><circle cx="76.7" cy="130.9" r="1.0" fill="#9AA06E"/><path d="M98.9 109.4 Q99.0 119.1 100.2 128.8" stroke="#8C9466" stroke-width="2.1" stroke-linecap="round" fill="none"/><circle cx="100.2" cy="128.8" r="1.5" fill="#9AA06E"/><path d="M100.2 128.8 Q95.1 135.0 93.6 141.3" stroke="#8C9466" stroke-width="1.2" stroke-linecap="round" fill="none"/><circle cx="93.6" cy="141.3" r="1.0" fill="#9AA06E"/><path d="M100.2 128.8 Q105.0 134.9 108.9 141.1" stroke="#8C9466" stroke-width="1.2" stroke-linecap="round" fill="none"/><circle cx="108.9" cy="141.1" r="1.0" fill="#9AA06E"/><path d="M110.0 88.0 Q114.7 98.2 120.6 108.3" stroke="#8C9466" stroke-width="3.0" stroke-linecap="round" fill="none"/><circle cx="120.6" cy="108.3" r="2.0" fill="#9AA06E"/><path d="M120.6 108.3 Q118.3 117.8 119.5 127.2" stroke="#8C9466" stroke-width="2.1" stroke-linecap="round" fill="none"/><circle cx="119.5" cy="127.2" r="1.5" fill="#9AA06E"/><path d="M119.5 127.2 Q116.6 133.3 112.2 139.5" stroke="#8C9466" stroke-width="1.2" stroke-linecap="round" fill="none"/><circle cx="112.2" cy="139.5" r="1.0" fill="#9AA06E"/><path d="M119.5 127.2 Q121.1 134.3 125.6 141.4" stroke="#8C9466" stroke-width="1.2" stroke-linecap="round" fill="none"/><circle cx="125.6" cy="141.4" r="1.0" fill="#9AA06E"/><path d="M120.6 108.3 Q129.6 113.4 137.2 118.5" stroke="#8C9466" stroke-width="2.1" stroke-linecap="round" fill="none"/><circle cx="137.2" cy="118.5" r="1.5" fill="#9AA06E"/><path d="M137.2 118.5 Q139.0 124.9 144.2 131.3" stroke="#8C9466" stroke-width="1.2" stroke-linecap="round" fill="none"/><circle cx="144.2" cy="131.3" r="1.0" fill="#9AA06E"/><path d="M137.2 118.5 Q144.9 118.7 152.1 119.0" stroke="#8C9466" stroke-width="1.2" stroke-linecap="round" fill="none"/><circle cx="152.1" cy="119.0" r="1.0" fill="#9AA06E"/>
+    <g transform="translate(69.6 119.0) rotate(236.8)"><path d="M0 0 C2.7 -4.9 7.9 -13.5 6.3 -20.9 C4.7 -25.0 -4.7 -25.0 -6.3 -20.9 C-7.9 -13.5 -2.7 -4.9 0 0Z" fill="url(#bm-blatt)" stroke="#6F7A4C" stroke-width=".6"/><path d="M0 -2 C0 -9.8 0 -14.7 0 -20.9" stroke="#C9CD9A" stroke-width=".7" opacity=".55" fill="none"/></g><g transform="translate(69.6 119.0) rotate(297.0)"><path d="M0 0 C3.2 -5.8 9.3 -15.9 7.4 -24.6 C5.6 -29.5 -5.6 -29.5 -7.4 -24.6 C-9.3 -15.9 -3.2 -5.8 0 0Z" fill="url(#bm-blatt)" stroke="#6F7A4C" stroke-width=".6"/><path d="M0 -2 C0 -11.6 0 -17.4 0 -24.6" stroke="#C9CD9A" stroke-width=".7" opacity=".55" fill="none"/></g><g transform="translate(76.7 130.9) rotate(174.4)"><path d="M0 0 C2.8 -5.1 8.1 -13.9 6.5 -21.5 C4.9 -25.8 -4.9 -25.8 -6.5 -21.5 C-8.1 -13.9 -2.8 -5.1 0 0Z" fill="url(#bm-blatt)" stroke="#6F7A4C" stroke-width=".6"/><path d="M0 -2 C0 -10.1 0 -15.2 0 -21.5" stroke="#C9CD9A" stroke-width=".7" opacity=".55" fill="none"/></g><g transform="translate(76.7 130.9) rotate(236.5)"><path d="M0 0 C2.8 -5.0 7.9 -13.6 6.3 -21.1 C4.8 -25.3 -4.8 -25.3 -6.3 -21.1 C-7.9 -13.6 -2.8 -5.0 0 0Z" fill="url(#bm-blatt)" stroke="#6F7A4C" stroke-width=".6"/><path d="M0 -2 C0 -9.9 0 -14.9 0 -21.1" stroke="#C9CD9A" stroke-width=".7" opacity=".55" fill="none"/></g><g transform="translate(93.6 141.3) rotate(176.1)"><path d="M0 0 C3.1 -5.6 9.0 -15.4 7.2 -23.9 C5.4 -28.6 -5.4 -28.6 -7.2 -23.9 C-9.0 -15.4 -3.1 -5.6 0 0Z" fill="url(#bm-blatt)" stroke="#6F7A4C" stroke-width=".6"/><path d="M0 -2 C0 -11.2 0 -16.8 0 -23.9" stroke="#C9CD9A" stroke-width=".7" opacity=".55" fill="none"/></g><g transform="translate(93.6 141.3) rotate(234.8)"><path d="M0 0 C2.9 -5.2 8.3 -14.2 6.6 -22.0 C5.0 -26.4 -5.0 -26.4 -6.6 -22.0 C-8.3 -14.2 -2.9 -5.2 0 0Z" fill="url(#bm-blatt)" stroke="#6F7A4C" stroke-width=".6"/><path d="M0 -2 C0 -10.4 0 -15.5 0 -22.0" stroke="#C9CD9A" stroke-width=".7" opacity=".55" fill="none"/></g><g transform="translate(108.9 141.1) rotate(111.6)"><path d="M0 0 C3.0 -5.4 8.7 -14.9 6.9 -23.0 C5.2 -27.6 -5.2 -27.6 -6.9 -23.0 C-8.7 -14.9 -3.0 -5.4 0 0Z" fill="url(#bm-blatt)" stroke="#6F7A4C" stroke-width=".6"/><path d="M0 -2 C0 -10.8 0 -16.2 0 -23.0" stroke="#C9CD9A" stroke-width=".7" opacity=".55" fill="none"/></g><g transform="translate(108.9 141.1) rotate(168.7)"><path d="M0 0 C2.9 -5.2 8.3 -14.3 6.7 -22.1 C5.0 -26.6 -5.0 -26.6 -6.7 -22.1 C-8.3 -14.3 -2.9 -5.2 0 0Z" fill="url(#bm-blatt)" stroke="#6F7A4C" stroke-width=".6"/><path d="M0 -2 C0 -10.4 0 -15.6 0 -22.1" stroke="#C9CD9A" stroke-width=".7" opacity=".55" fill="none"/></g><g transform="translate(112.2 139.5) rotate(177.2)"><path d="M0 0 C3.2 -5.7 9.1 -15.6 7.3 -24.1 C5.5 -29.0 -5.5 -29.0 -7.3 -24.1 C-9.1 -15.6 -3.2 -5.7 0 0Z" fill="url(#bm-blatt)" stroke="#6F7A4C" stroke-width=".6"/><path d="M0 -2 C0 -11.4 0 -17.0 0 -24.1" stroke="#C9CD9A" stroke-width=".7" opacity=".55" fill="none"/></g><g transform="translate(112.2 139.5) rotate(236.1)"><path d="M0 0 C3.1 -5.5 8.8 -15.1 7.0 -23.3 C5.3 -28.0 -5.3 -28.0 -7.0 -23.3 C-8.8 -15.1 -3.1 -5.5 0 0Z" fill="url(#bm-blatt)" stroke="#6F7A4C" stroke-width=".6"/><path d="M0 -2 C0 -11.0 0 -16.5 0 -23.3" stroke="#C9CD9A" stroke-width=".7" opacity=".55" fill="none"/></g><g transform="translate(125.6 141.4) rotate(125.5)"><path d="M0 0 C3.0 -5.3 8.4 -14.5 6.7 -22.4 C5.1 -26.9 -5.1 -26.9 -6.7 -22.4 C-8.4 -14.5 -3.0 -5.3 0 0Z" fill="url(#bm-blatt)" stroke="#6F7A4C" stroke-width=".6"/><path d="M0 -2 C0 -10.5 0 -15.8 0 -22.4" stroke="#C9CD9A" stroke-width=".7" opacity=".55" fill="none"/></g><g transform="translate(125.6 141.4) rotate(189.0)"><path d="M0 0 C2.7 -4.9 7.8 -13.5 6.3 -20.8 C4.7 -25.0 -4.7 -25.0 -6.3 -20.8 C-7.8 -13.5 -2.7 -4.9 0 0Z" fill="url(#bm-blatt)" stroke="#6F7A4C" stroke-width=".6"/><path d="M0 -2 C0 -9.8 0 -14.7 0 -20.8" stroke="#C9CD9A" stroke-width=".7" opacity=".55" fill="none"/></g><g transform="translate(144.2 131.3) rotate(119.1)"><path d="M0 0 C3.1 -5.6 8.9 -15.4 7.2 -23.8 C5.4 -28.5 -5.4 -28.5 -7.2 -23.8 C-8.9 -15.4 -3.1 -5.6 0 0Z" fill="url(#bm-blatt)" stroke="#6F7A4C" stroke-width=".6"/><path d="M0 -2 C0 -11.2 0 -16.8 0 -23.8" stroke="#C9CD9A" stroke-width=".7" opacity=".55" fill="none"/></g><g transform="translate(144.2 131.3) rotate(173.5)"><path d="M0 0 C3.2 -5.8 9.3 -15.9 7.4 -24.6 C5.6 -29.6 -5.6 -29.6 -7.4 -24.6 C-9.3 -15.9 -3.2 -5.8 0 0Z" fill="url(#bm-blatt)" stroke="#6F7A4C" stroke-width=".6"/><path d="M0 -2 C0 -11.6 0 -17.4 0 -24.6" stroke="#C9CD9A" stroke-width=".7" opacity=".55" fill="none"/></g><g transform="translate(152.1 119.0) rotate(69.2)"><path d="M0 0 C3.2 -5.6 9.0 -15.5 7.2 -23.9 C5.4 -28.7 -5.4 -28.7 -7.2 -23.9 C-9.0 -15.5 -3.2 -5.6 0 0Z" fill="url(#bm-blatt)" stroke="#6F7A4C" stroke-width=".6"/><path d="M0 -2 C0 -11.3 0 -16.9 0 -23.9" stroke="#C9CD9A" stroke-width=".7" opacity=".55" fill="none"/></g><g transform="translate(152.1 119.0) rotate(119.9)"><path d="M0 0 C3.1 -5.5 8.9 -15.2 7.1 -23.5 C5.3 -28.3 -5.3 -28.3 -7.1 -23.5 C-8.9 -15.2 -3.1 -5.5 0 0Z" fill="url(#bm-blatt)" stroke="#6F7A4C" stroke-width=".6"/><path d="M0 -2 C0 -11.1 0 -16.6 0 -23.5" stroke="#C9CD9A" stroke-width=".7" opacity=".55" fill="none"/></g>
+    <g><circle cx="72.2" cy="121.2" r="3.8" fill="url(#bm-beere)"/><circle cx="70.9" cy="119.8" r="1.1" fill="#fff" opacity=".85"/><circle cx="72.8" cy="123.3" r=".7" fill="#5C5A44" opacity=".7"/></g><g><circle cx="74.6" cy="130.5" r="3.5" fill="url(#bm-beere)"/><circle cx="73.3" cy="129.3" r="1.0" fill="#fff" opacity=".85"/><circle cx="75.1" cy="132.5" r=".7" fill="#5C5A44" opacity=".7"/></g><g><circle cx="78.6" cy="130.8" r="3.8" fill="url(#bm-beere)"/><circle cx="77.3" cy="129.5" r="1.1" fill="#fff" opacity=".85"/><circle cx="79.2" cy="132.9" r=".7" fill="#5C5A44" opacity=".7"/></g><g><circle cx="96.1" cy="142.1" r="3.5" fill="url(#bm-beere)"/><circle cx="94.9" cy="140.8" r="1.0" fill="#fff" opacity=".85"/><circle cx="96.7" cy="144.0" r=".7" fill="#5C5A44" opacity=".7"/></g><g><circle cx="91.7" cy="144.2" r="3.3" fill="url(#bm-beere)"/><circle cx="90.5" cy="143.0" r="0.9" fill="#fff" opacity=".85"/><circle cx="92.2" cy="146.0" r=".7" fill="#5C5A44" opacity=".7"/></g><g><circle cx="92.4" cy="142.7" r="3.6" fill="url(#bm-beere)"/><circle cx="91.2" cy="141.5" r="1.0" fill="#fff" opacity=".85"/><circle cx="92.9" cy="144.7" r=".7" fill="#5C5A44" opacity=".7"/></g><g><circle cx="108.4" cy="144.9" r="3.3" fill="url(#bm-beere)"/><circle cx="107.3" cy="143.7" r="0.9" fill="#fff" opacity=".85"/><circle cx="108.9" cy="146.7" r=".7" fill="#5C5A44" opacity=".7"/></g><g><circle cx="109.2" cy="144.0" r="4.1" fill="url(#bm-beere)"/><circle cx="107.8" cy="142.6" r="1.1" fill="#fff" opacity=".85"/><circle cx="109.8" cy="146.3" r=".7" fill="#5C5A44" opacity=".7"/></g><g><circle cx="114.2" cy="139.9" r="3.6" fill="url(#bm-beere)"/><circle cx="112.9" cy="138.6" r="1.0" fill="#fff" opacity=".85"/><circle cx="114.7" cy="141.9" r=".7" fill="#5C5A44" opacity=".7"/></g><g><circle cx="113.2" cy="138.6" r="3.7" fill="url(#bm-beere)"/><circle cx="112.0" cy="137.3" r="1.0" fill="#fff" opacity=".85"/><circle cx="113.8" cy="140.6" r=".7" fill="#5C5A44" opacity=".7"/></g><g><circle cx="110.2" cy="139.1" r="3.3" fill="url(#bm-beere)"/><circle cx="109.1" cy="137.9" r="0.9" fill="#fff" opacity=".85"/><circle cx="110.7" cy="140.9" r=".7" fill="#5C5A44" opacity=".7"/></g><g><circle cx="125.0" cy="141.8" r="3.4" fill="url(#bm-beere)"/><circle cx="123.9" cy="140.6" r="0.9" fill="#fff" opacity=".85"/><circle cx="125.5" cy="143.6" r=".7" fill="#5C5A44" opacity=".7"/></g><g><circle cx="125.2" cy="143.1" r="4.0" fill="url(#bm-beere)"/><circle cx="123.8" cy="141.7" r="1.1" fill="#fff" opacity=".85"/><circle cx="125.8" cy="145.3" r=".7" fill="#5C5A44" opacity=".7"/></g><g><circle cx="142.7" cy="130.3" r="3.7" fill="url(#bm-beere)"/><circle cx="141.5" cy="129.0" r="1.0" fill="#fff" opacity=".85"/><circle cx="143.3" cy="132.3" r=".7" fill="#5C5A44" opacity=".7"/></g><g><circle cx="153.5" cy="120.2" r="4.2" fill="url(#bm-beere)"/><circle cx="152.1" cy="118.8" r="1.2" fill="#fff" opacity=".85"/><circle cx="154.2" cy="122.5" r=".7" fill="#5C5A44" opacity=".7"/></g><g><circle cx="154.8" cy="121.4" r="3.8" fill="url(#bm-beere)"/><circle cx="153.5" cy="120.0" r="1.1" fill="#fff" opacity=".85"/><circle cx="155.4" cy="123.5" r=".7" fill="#5C5A44" opacity=".7"/></g><g><circle cx="151.5" cy="119.9" r="3.7" fill="url(#bm-beere)"/><circle cx="150.2" cy="118.6" r="1.0" fill="#fff" opacity=".85"/><circle cx="152.0" cy="122.0" r=".7" fill="#5C5A44" opacity=".7"/></g>
+  </g>
+</svg></div>
+        <p class="eyebrow">Du bist dabei</p>
+        <h1>Schön, dass <span class="script">du kommst</span></h1>
+        <p class="unterzeile" style="max-width:30rem; margin-inline:auto;">Dein Platz für Dienstag, 29.12., um 19 Uhr ist sicher. Den Zoom-Link bekommst du gleich per Mail, und am 29. erinnere ich dich noch mal.</p>
+      </div>
+    </div>
+    <div class="band panel">
+      <div class="wrap" style="text-align:center;">
+        <div class="page-hero" style="padding-bottom:6px;">
+          <p class="eyebrow">Für den Abend</p>
+          <h2>Dein Raum für den Abend</h2>
+        </div>
+        <p style="max-width:30rem; margin:0 auto; line-height:1.8;">Plan dir ungefähr eineinhalb Stunden ein, also 60 bis 90 Minuten. Schaff dir für diese Zeit einen Raum, in dem du ungestört bist und dich wohlfühlst.</p>
+        <ul class="ab-raum-liste" style="text-align:left;">
+          <li><span class="pkt" aria-hidden="true"></span>Leg dir eine Decke bereit und, wenn du magst, ein Kissen.</li>
+          <li><span class="pkt" aria-hidden="true"></span>Zünd dir eine Kerze an oder mach dir einen Duft an, den du gern riechst.</li>
+          <li><span class="pkt" aria-hidden="true"></span>Stell dir etwas zu trinken hin.</li>
+          <li><span class="pkt" aria-hidden="true"></span>Leg dir etwas zum Schreiben daneben.</li>
+          <li><span class="pkt" aria-hidden="true"></span>Öffne den Zoom-Link schon ein paar Minuten vorher, dann bist du einfach da, wenn es losgeht.</li>
+        </ul>
+        <div class="ab-motiv ab-danke-tuer"><svg class="motiv motiv-tuer an" viewBox="0 0 220 220" role="img" aria-label="Gezeichnete Holztür, einen Spalt offen, warmes Licht fällt heraus">
+  <defs>
+    <radialGradient id="bt-schein"><stop offset="0" stop-color="#FFE9B0" stop-opacity=".55"/><stop offset=".55" stop-color="#F2C46B" stop-opacity=".18"/><stop offset="1" stop-color="#F2C46B" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bt-licht" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFE7B0"/><stop offset=".55" stop-color="#F7C873"/><stop offset="1" stop-color="#E39A4C"/></linearGradient>
+    <linearGradient id="bt-holz" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9DFC9"/><stop offset=".5" stop-color="#F6EFDF"/><stop offset="1" stop-color="#D9CDB2"/></linearGradient>
+    <linearGradient id="bt-boden" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7C873" stop-opacity=".55"/><stop offset="1" stop-color="#F7C873" stop-opacity="0"/></linearGradient>
+    <linearGradient id="bt-rahmen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#BFC6B2"/><stop offset="1" stop-color="#8E9A80"/></linearGradient>
+  </defs>
+  <circle class="glow" cx="112" cy="112" r="96" fill="url(#bt-schein)"/>
+  <path d="M80 182 L58 210 H176 L150 182 Z" fill="url(#bt-boden)"/>
+  <rect x="72" y="40" width="84" height="144" rx="3" fill="url(#bt-rahmen)"/>
+  <rect x="80" y="48" width="68" height="134" fill="url(#bt-licht)"/>
+  <path d="M80 48 h68 v6 h-68z" fill="#000" opacity=".12"/>
+  <g>
+    <path d="M80 48 L52 58 V194 L80 182 Z" fill="url(#bt-holz)" stroke="#8E9A80" stroke-width="1.2" stroke-linejoin="round"/>
+    <g stroke="#B3A688" stroke-width="1" opacity=".75"><path d="M66 53.3 V188.2"/><path d="M59 55.8 V191"/><path d="M73 50.6 V185.2"/></g>
+    <g fill="none" stroke="#C7BA9C" stroke-width=".8" opacity=".7" stroke-linecap="round"><path d="M55 90c2 6 2 12 0 18"/><path d="M69 120c-2 5-2 10 0 16"/><path d="M62 70c1 4 1 8 0 11"/><path d="M76 150c-1 4-1 8 0 12"/></g>
+    <path d="M52 88 L80 80" stroke="#6E7764" stroke-width="3" stroke-linecap="round"/>
+    <path d="M52 156 L80 148" stroke="#6E7764" stroke-width="3" stroke-linecap="round"/>
+    <path d="M57 118 c-4 0 -6 3 -6 6 s2 6 6 6" fill="none" stroke="#4E564A" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="57" cy="118" r="1.6" fill="#4E564A"/>
+  </g>
+  <rect x="64" y="184" width="100" height="5" rx="2.5" fill="#BFC6B2"/>
+  <g fill="#9DB08B"><path d="M168 184c0-14 6-21 11-23 2 7 0 16-11 23Z"/><path d="M168 184c-5-12-1-20 3-23 4 7 3 16-3 23Z"/><path d="M168 184c4-9 12-12 17-10-3 6-9 10-17 10Z"/></g>
+  <path d="M158 184h22v-9c0-4-3-6-6-6h-10c-3 0-6 2-6 6Z" fill="#F6EFDF" stroke="#8E9A80" stroke-width="1.2"/>
+</svg>
+</div>
+        <p class="script" style="font-size:clamp(1.9rem,7vw,2.5rem); margin:10px 0 0; line-height:1.15;">Die Tür steht für dich offen.</p>
+        <p style="margin:8px 0 0; font-size:1.15rem;">Ich bin bereit, wenn du eintreten magst.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="blase" id="blase" data-abend="offen"><a href="../../kontakt/">Frage zum Abend? Schreib mir.</a><img class="blase-bild" src="../../assets/media/mareike-rund.jpg" alt="" width="48" height="48"></div>
+
+<footer class="site">
+  <div class="divider-wave" aria-hidden="true">
+    <svg viewBox="0 0 400 32" preserveAspectRatio="none">
+      <path d="M0,20 C18,9 32,28 52,17 C72,7 88,26 108,15 C128,5 144,24 164,19 C184,13 198,8 218,17 C238,25 252,11 272,15 C292,19 306,6 326,13 C346,19 360,25 400,17" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path>
+    </svg>
+  </div>
+  <div class="wrap" style="max-width:340px; padding-block:8px 22px; border-bottom:1px solid rgba(241,237,226,0.14); margin-bottom:20px; text-align:center;">
+    <p class="eyebrow" style="margin-bottom:4px; font-size:0.7812rem;">Newsletter</p>
+    <p style="font-family:'Cormorant Garamond', serif; font-style:italic; font-size:0.9062rem; color:var(--on-deep); margin-bottom:14px;">Ab und zu ein Brief von mir. Eine Szene aus meinem Alltag, eine Erkenntnis, eine Einladung.</p>
+
+    <div id="sib-form-container">
+      <div id="error-message" class="sib-form-message-panel" role="alert" style="font-size:1rem; line-height:1.6; color:#e8b4b4; margin-bottom:8px;">
+        Deine Anmeldung konnte nicht gespeichert werden. Bitte versuche es erneut.
+      </div>
+      <div id="success-message" class="sib-form-message-panel" role="status" style="font-size:1rem; line-height:1.6; color:var(--on-deep); border-left:3px solid var(--accent); padding:10px 0 10px 16px; margin:8px 0 12px; text-align:left;">
+        <strong style="display:block; font-size:1.2rem; font-weight:400; margin-bottom:6px;">Fast geschafft.</strong>Ich hab dir gerade eine Mail geschickt. Klick dort einmal auf &bdquo;Ja, ich bin dabei&ldquo;. Falls nichts ankommt, schau kurz in den Spam-Ordner.
+      </div>
+
+      <form id="sib-form" method="POST" action="https://ac66b6a3.sibforms.com/serve/MUIFAKpcaHHEFdkC4iX4Wgi1te3cpuqxYq5pKEk6igS5VQDihOsC7f4tPJuiAIg3ujiYUZC-YVCPF7bC3z3XnJY1776GjM9hP7NvOfV6zDg_tbqmkGMAkp9Z3Cpx5w9spd922emcgEiEWBNDQhxb-gFpkO18Fb9zknma6AfrXz3_RcNLehjWdvZxAnhoVWzs8-X1Mflv6ylKxcAlEQ==" data-type="subscription">
+        <div style="display:flex; flex-direction:column; gap:8px; text-align:left;">
+          <input class="input" type="text" id="EMAIL" name="EMAIL" autocomplete="off" value="" placeholder="Deine E-Mail-Adresse" data-required="true" required>
+          <div style="display:flex; gap:8px;">
+            <input class="input" maxlength="200" type="text" id="VORNAME" name="VORNAME" autocomplete="off" placeholder="Vorname" data-required="true" required style="flex:1; min-width:0;">
+            <input class="input" maxlength="200" type="text" id="NACHNAME" name="NACHNAME" autocomplete="off" placeholder="Nachname" data-required="true" required style="flex:1; min-width:0;">
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px; align-items:flex-start; margin-top:10px; text-align:left;">
+          <input type="checkbox" id="OPT_IN" name="OPT_IN" value="1" required style="margin-top:3px; accent-color:var(--accent); flex:none; width:13px; height:13px;">
+          <label for="OPT_IN" style="font-family:'Jost',sans-serif; font-size:0.7812rem; line-height:1.5; color:var(--on-deep-muted);">
+            Ich möchte den Newsletter erhalten und akzeptiere die <a style="display:inline; padding:0; background:none; border:none; color:inherit; text-decoration:underline; cursor:pointer; font:inherit;" href="../../datenschutz/">Datenschutzerklärung</a>. Abbestellen jederzeit möglich.
+          </label>
+        </div>
+
+        <div style="display:flex; justify-content:center; margin-top:14px;">
+          <button class="sib-form-block__button sib-form-block__button-with-loader" style="font-family:'Jost',sans-serif; font-size:0.7812rem; letter-spacing:.14em; text-transform:uppercase; color:var(--on-deep); background-color:transparent; border:1px solid var(--on-deep-muted); border-radius:2px; padding:10px 20px; cursor:pointer;" form="sib-form" type="submit">
+            <svg class="icon clickable__icon progress-indicator__icon sib-hide-loader-icon" viewBox="0 0 512 512" style="width:11px; height:11px; margin-right:5px; vertical-align:-1px;">
+              <path d="M460.116 373.846l-20.823-12.022c-5.541-3.199-7.54-10.159-4.663-15.874 30.137-59.886 28.343-131.652-5.386-189.946-33.641-58.394-94.896-95.833-161.827-99.676C261.028 55.961 256 50.751 256 44.352V20.309c0-6.904 5.808-12.337 12.703-11.982 83.556 4.306 160.163 50.864 202.11 123.677 42.063 72.696 44.079 162.316 6.031 236.832-3.14 6.148-10.75 8.461-16.728 5.01z"></path>
+            </svg>
+            In Verbindung bleiben
+          </button>
+        </div>
+
+        <input type="text" name="email_address_check" value="" class="input--hidden" style="display:none;">
+        <input type="hidden" name="locale" value="de">
+      </form>
+    </div>
+  </div>
+
+  <div class="wrap flinks">
+    <span>© 2026 Mareike Krohnen · Rooted Feminine™</span>
+    <a class="flink" href="../../impressum/">Impressum</a>
+    <a class="flink" href="../../datenschutz/">Datenschutz</a>
+            <a class="flink" href="../../agb/">AGB</a>
+            <a class="flink" href="../../widerruf/">Widerruf</a>
+            <a class="flink" href="../../vertrag-widerrufen/">Vertrag widerrufen</a>
+  </div>
+  <div class="wrap flinks" style="margin-top:-2px;">
+    <a href="https://instagram.com/mareike_krohnen" target="_blank" rel="noopener" aria-label="Instagram" style="color:var(--on-deep-muted); display:inline-flex;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="17" height="17"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"></circle></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/mareike-krohnen/" target="_blank" rel="noopener" aria-label="LinkedIn" style="color:var(--on-deep-muted); display:inline-flex;">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.44-2.14 2.94v5.66H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"></path></svg>
+    </a>
+  </div>
+  <div class="wrap" style="margin-top:2px; opacity:.7; font-size:0.7812rem;">
+    Branding &amp; Webdesign by Mareike Krohnen
+  </div>
+</footer>
+
+<audio id="bg-music" loop preload="none" src="../../assets/media/abend-musik.mp3"></audio>
+<script src="../../assets/app.js"></script>
+<script>
+/* Musik: sanft an beim ersten Antippen, oben wieder ausschaltbar */
+(function(){
+  var m=document.getElementById('bg-music'), k=document.getElementById('bg-music-toggle'); if(!m||!k) return;
+  var aus=false; try{ aus=sessionStorage.getItem('abend-musik')==='aus'; }catch(e){}
+  k.addEventListener('click',function(){ setTimeout(function(){ try{ sessionStorage.setItem('abend-musik', m.paused?'aus':'an'); }catch(e){} },50); });
+  function los(ev){
+    document.removeEventListener('pointerdown',los,true); document.removeEventListener('keydown',los,true);
+    if(aus || !m.paused || (ev && k.contains(ev.target))) return;
+    k.click(); m.volume=0; var v=0, t=setInterval(function(){ v+=.01; m.volume=Math.min(v,.3); if(v>=.3) clearInterval(t); },80);
+  }
+  document.addEventListener('pointerdown',los,true); document.addEventListener('keydown',los,true);
+})();
+</script>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a664c9414f3c4eb3bcefd966e249e983"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

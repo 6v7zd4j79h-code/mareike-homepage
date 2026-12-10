@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Was darf gehen, was darf bleiben · Abend zum Jahresende | Mareike Krohnen</title>
+<meta name="description" content="Ein Abend zum Jahresende mit Mareike Krohnen. Dienstag, 29.12., 19 Uhr, online über Zoom und kostenlos. Raum für alles, was dieses Jahr keinen Platz hatte.">
+<!-- Abend zum Jahresende 29.12.2026: nicht im Menü, nicht in der Sitemap, nicht bei Google. Erreichbar über /links/ und ManyChat ABEND26. -->
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://mareikekrohnen.de/abend/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Was darf gehen, was darf bleiben">
+<meta property="og:description" content="Ein Abend zum Jahresende. Di 29.12., 19 Uhr, online, ein Geschenk von mir.">
+<meta property="og:url" content="https://mareikekrohnen.de/abend/">
+<meta property="og:image" content="https://mareikekrohnen.de/assets/media/abend-augenzu.jpg">
+<meta property="og:locale" content="de_DE">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16.png">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#26332B">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  /* Abend zum Jahresende: Homepage-Look (Creme, Salbei, Dunkelgrün im Wechsel), plus Kerze und Lichter */
+  .abend .marker{ background-image:linear-gradient(transparent 60%, rgba(212,154,128,.38) 60%, rgba(212,154,128,.38) 92%, transparent 92%); }
+  .ab-hero .unterzeile{ font-family:"Cormorant Garamond", Georgia, serif; font-style:italic; font-size:clamp(1.2rem,3.4vw,1.5rem); line-height:1.45; max-width:30rem; margin:0 auto; }
+  .ab-hero .script{ color:var(--accent); }
+  .ab-hero .wann{ font-family:"Jost", sans-serif; font-size:.9375rem; color:var(--muted); margin:0; }
+  .ab-hero .btn{ margin-top:6px; }
+  .ab-hero{ padding-top:clamp(18px,4vw,40px); }
+  /* Baum oben: kein Oval, Ränder laufen nach allen Seiten weich aus, blendet sanft ein */
+  .ab-gemalt-foto{ width:62%; max-width:15rem; margin:0 auto 4px; aspect-ratio:1/1; }
+  .ab-gemalt-foto img{ width:100%; height:100%; object-fit:cover; object-position:50% 50%; display:block;
+    -webkit-mask-image:linear-gradient(to right, transparent 0%, #000 28%, #000 72%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 24%, #000 70%, transparent 100%);
+    -webkit-mask-composite:source-in; mask-image:linear-gradient(to right, transparent 0%, #000 28%, #000 72%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 24%, #000 70%, transparent 100%); mask-composite:intersect;
+    filter:saturate(.85) contrast(.95) brightness(1.03);
+    animation:aufmalen 3.6s ease .2s both; }
+  @keyframes aufmalen{ 0%{ opacity:0; filter:blur(12px) saturate(.5) brightness(1.12); transform:scale(1.04); } 100%{ opacity:1; filter:blur(0) saturate(.85) contrast(.95) brightness(1.03); transform:none; } }
+  html[data-bewegung="reduziert"] .ab-gemalt-foto img{ animation:none; }
+  @media (prefers-reduced-motion: reduce){ .ab-gemalt-foto img{ animation:none; } }
+  /* Motiv oben (Auswahl per ?motiv=tuer|fenster|mistel) */
+  .ab-motiv{ width:min(13rem,56vw); margin:0 auto 2px; }
+  .ab-motiv .motiv{ width:100%; height:auto; display:none; overflow:visible; }
+  .ab-motiv .motiv.an{ display:block; }
+  .ab-motiv.vergleich{ width:100%; max-width:40rem; display:grid; grid-template-columns:repeat(3,1fr); gap:4px; counter-reset:m; }
+  .ab-motiv.vergleich .m-name{ font-family:"Jost",sans-serif; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); text-align:center; margin-top:4px; }
+  .ab-motiv .glow{ animation:schein 6s ease-in-out infinite; transform-box:fill-box; transform-origin:50% 50%; }
+  .ab-motiv .fl{ transform-box:fill-box; transform-origin:50% 100%; animation:flackern 3s ease-in-out infinite; }
+  .ab-motiv .flocken circle{ animation:flocke 6s linear infinite; } .ab-motiv .flocken circle:nth-child(2n){ animation-delay:-2.4s; } .ab-motiv .flocken circle:nth-child(3n){ animation-delay:-4s; animation-duration:7.5s; }
+  @keyframes flocke{ 0%{ transform:translateY(-14px); opacity:0; } 20%{ opacity:.9; } 100%{ transform:translateY(30px); opacity:0; } }
+  .ab-motiv .schwing{ transform-box:view-box; transform-origin:110px 6px; animation:schwingen 7s ease-in-out infinite; }
+  @keyframes schwingen{ 0%,100%{ transform:rotate(-1.6deg); } 50%{ transform:rotate(1.6deg); } }
+  html[data-bewegung="reduziert"] .ab-motiv *{ animation:none !important; }
+  @media (prefers-reduced-motion: reduce){ .ab-motiv *{ animation:none !important; } }
+  .tee-bild{ width:min(11rem,46vw); height:auto; display:block; margin:0 auto 2px; overflow:visible; }
+  .tee-bild .schein{ animation:schein 6s ease-in-out infinite; transform-box:fill-box; transform-origin:50% 50%; }
+  .tee-bild .dampf{ stroke-dasharray:60 200; animation:dampf 4.5s ease-in-out infinite; }
+  .tee-bild .d2{ animation-delay:-1.5s; } .tee-bild .d3{ animation-delay:-3s; }
+  @keyframes dampf{ 0%{ stroke-dashoffset:60; opacity:0; transform:translateY(6px); } 30%{ opacity:.9; } 100%{ stroke-dashoffset:-90; opacity:0; transform:translateY(-10px); } }
+  html[data-bewegung="reduziert"] .tee-bild *{ animation:none !important; }
+  @media (prefers-reduced-motion: reduce){ .tee-bild *{ animation:none !important; } }
+  .ab-gemalt{ display:block; width:108%; max-width:40rem; height:auto; margin:0 auto -4px; }
+  .ab-gemalt .g-sterne circle{ animation:funkeln 4s ease-in-out infinite; }
+  .ab-gemalt .g-sterne circle:nth-child(2n){ animation-delay:-1.6s; } .ab-gemalt .g-sterne circle:nth-child(3n){ animation-delay:-2.7s; animation-duration:5.2s; }
+  .ab-gemalt .g-sonne{ animation:schein 7s ease-in-out infinite; transform-box:fill-box; transform-origin:50% 50%; }
+  .ab-gemalt .g-flamme{ transform-box:fill-box; transform-origin:50% 100%; animation:flackern 3s ease-in-out infinite; }
+  .ab-gemalt .g-glimmen{ animation:schein 4s ease-in-out infinite; transform-box:fill-box; transform-origin:50% 50%; }
+  @keyframes funkeln{ 0%,100%{ opacity:.9; } 50%{ opacity:.25; } }
+  html[data-bewegung="reduziert"] .ab-gemalt *{ animation:none !important; }
+  @media (prefers-reduced-motion: reduce){ .ab-gemalt *{ animation:none !important; } }
+
+  /* Bilder ohne harte Kante: laufen weich in die Fläche aus */
+  .ab-bild{ display:block; width:100%; max-width:30rem; margin:8px auto 36px; aspect-ratio:4/5; object-fit:cover;
+    -webkit-mask-image:radial-gradient(closest-side at 50% 48%, #000 50%, transparent 100%);
+            mask-image:radial-gradient(closest-side at 50% 48%, #000 50%, transparent 100%); }
+  .ab-bild.breit{ aspect-ratio:4/3; max-width:38rem; margin:4px auto 30px;
+    -webkit-mask-image:radial-gradient(closest-side, #000 40%, transparent 100%);
+            mask-image:radial-gradient(closest-side, #000 40%, transparent 100%); }
+  .ab-gross{ font-family:"Cormorant Garamond", Georgia, serif; font-style:italic; font-size:clamp(1.45rem,4.4vw,1.85rem) !important; line-height:1.38 !important; }
+  .ab-fragen{ font-family:"Cormorant Garamond", Georgia, serif; font-size:clamp(1.35rem,4vw,1.7rem) !important; line-height:1.42 !important; text-align:center; }
+
+  /* Dunkelgrüner Streifen: Kerze, Schnee, Lichter */
+  .ab-lichter{ position:relative; overflow:hidden; text-align:center; padding-block:clamp(48px,8vw,80px); }
+  .ab-lichter .wrap{ max-width:38rem; position:relative; z-index:2; }
+  .ab-lichter h2{ font-weight:300; font-size:clamp(1.6rem,4.6vw,2.2rem); margin:4px 0 6px; color:var(--on-deep); }
+  .ab-lichter .leise{ font-family:"Jost", sans-serif; font-size:.9375rem; color:var(--on-deep-muted); margin:0 0 24px; }
+  .kerze-bild{ width:min(6.5rem,28vw); height:auto; display:block; margin:0 auto 6px; overflow:visible; }
+  .kerze-bild .flamme{ transform-box:fill-box; transform-origin:50% 100%; animation:flackern 3.4s ease-in-out infinite; }
+  .kerze-bild .schein{ animation:schein 5s ease-in-out infinite; transform-box:fill-box; transform-origin:50% 50%; }
+  @keyframes flackern{ 0%,100%{ transform:scale(1,1) rotate(0); } 30%{ transform:scale(.93,1.07) rotate(-3deg); } 60%{ transform:scale(1.05,.95) rotate(2deg); } }
+  @keyframes schein{ 0%,100%{ opacity:.85; transform:scale(1); } 50%{ opacity:1; transform:scale(1.08); } }
+  .ab-schnee{ position:absolute; inset:0; pointer-events:none; z-index:1; }
+  .ab-schnee i{ position:absolute; top:-12px; width:var(--g); height:var(--g); border-radius:50%; background:#fff; opacity:.7; animation:fallen var(--d) linear infinite; animation-delay:var(--v); }
+  @keyframes fallen{ to{ transform:translate(var(--x),110vh); } }
+  .lichter{ display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-end; gap:16px 18px; min-height:9rem; }
+  .licht{ font:inherit; font-family:"Cormorant Garamond", Georgia, serif; font-style:italic; font-size:clamp(1.3rem,4.2vw,1.55rem); color:var(--on-deep); background:none; border:none; padding:.3rem .55rem; cursor:pointer; display:inline-flex; align-items:flex-end; gap:.55rem; transition:transform .3s ease; text-shadow:0 0 18px rgba(242,196,107,.18); }
+  .licht:nth-child(2){ margin-top:.9rem; } .licht:nth-child(3){ margin-left:1.2rem; } .licht:nth-child(4){ margin-top:.6rem; } .licht:nth-child(5){ margin-right:1.5rem; } .licht:nth-child(6){ margin-top:.4rem; }
+  .licht:hover{ transform:translateY(-3px); }
+  .licht:focus-visible{ outline:2px solid #F6F2EA; outline-offset:3px; }
+  /* kleine Kerze im Kärtchen: Docht, Flamme, Rauch */
+  .kz{ position:relative; width:.7rem; height:1.25rem; flex:none; margin-bottom:.25rem; }
+  .kz::before{ content:""; position:absolute; left:50%; bottom:0; width:2px; height:.32rem; margin-left:-1px; background:#C9CFBF; border-radius:1px; }
+  .kz i{ position:absolute; left:50%; bottom:.26rem; width:.55rem; height:.85rem; margin-left:-.275rem; border-radius:50% 50% 50% 50% / 62% 62% 38% 38%;
+    background:radial-gradient(ellipse at 50% 75%, #FFF6DC 0 22%, #F7CD6E 45%, #E8963F 100%); box-shadow:0 0 10px 3px rgba(242,196,107,.65), 0 -2px 16px 4px rgba(242,196,107,.3);
+    transform-origin:50% 100%; animation:kz-flackern 2.6s ease-in-out infinite; }
+  .licht:nth-child(2n) .kz i{ animation-duration:3.1s; animation-delay:-.8s; }
+  .licht:nth-child(3n) .kz i{ animation-duration:2.2s; animation-delay:-1.4s; }
+  @keyframes kz-flackern{ 0%,100%{ transform:scale(1,1) rotate(0); } 25%{ transform:scale(.92,1.08) rotate(-4deg); } 55%{ transform:scale(1.06,.94) rotate(3deg); } 80%{ transform:scale(.97,1.04) rotate(-1deg); } }
+  .kz b{ position:absolute; left:50%; bottom:.3rem; width:.5rem; height:1.4rem; margin-left:-.25rem; border-radius:50%; opacity:0;
+    background:radial-gradient(ellipse at 50% 80%, rgba(220,222,212,.6), rgba(220,222,212,0) 70%); filter:blur(1.5px); }
+  .licht.aus{ pointer-events:none; }
+  .licht.aus .kz i{ animation:kz-aus .45s ease-out forwards; }
+  .licht.aus .kz b{ animation:kz-rauch 2.2s ease-out .15s forwards; }
+  .licht.aus{ animation:kz-matt 2.4s ease-in .9s forwards; }
+  @keyframes kz-aus{ 0%{ transform:scale(1) rotate(0); opacity:1; } 40%{ transform:scale(.7,1.25) rotate(18deg) translateX(2px); opacity:.8; } 100%{ transform:scale(.1,.2) rotate(30deg); opacity:0; } }
+  @keyframes kz-rauch{ 0%{ opacity:0; transform:translateY(0) scale(.6); } 20%{ opacity:.9; } 100%{ opacity:0; transform:translate(6px,-2.6rem) scale(1.6,2.2); } }
+  @keyframes kz-matt{ 0%{ opacity:1; filter:blur(0); } 100%{ opacity:0; filter:blur(3px); transform:translateY(-6px) scale(.97); } }
+  .ab-lichter .danach{ font-family:"Cormorant Garamond", Georgia, serif; font-style:italic; font-size:clamp(1.6rem,5.2vw,2.1rem); line-height:1.3; margin:26px auto 0; min-height:2.6em; max-width:26rem; color:#F2C46B; text-shadow:0 0 22px rgba(242,196,107,.35); }
+  .ab-lichter .danach.neu{ animation:satz-da .9s ease both; }
+  @keyframes satz-da{ from{ opacity:0; transform:translateY(8px); filter:blur(2px); } to{ opacity:1; transform:none; filter:none; } }
+  .ab-lichter .nochmal{ font-family:"Jost", sans-serif; font-size:.875rem; background:none; border:none; color:var(--on-deep-muted); text-decoration:underline; cursor:pointer; }
+
+  .ab-vorweg{ font-size:1.0625rem !important; line-height:1.7 !important; margin-bottom:34px; padding:22px 24px !important; border-radius:22px 28px 20px 26px !important; background:#C9D4BE !important; color:#27332C !important; }
+  /* aus dem Nebel: erst unscharf und blass, dann langsam klar */
+  [data-auf][data-langsam]{ opacity:0; filter:blur(16px); transform:scale(1.03); transition:opacity 2.6s ease, filter 3.2s ease, transform 3.2s ease; }
+  [data-auf][data-langsam].da{ opacity:1; filter:blur(0); transform:none; }
+  .ab-luftig{ gap:30px !important; line-height:1.8; }
+  .ab-luftig .ab-fragen{ margin:22px 0; padding:30px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); line-height:1.5 !important; }
+  .ab-danke{ text-align:center; padding:6px 0 10px; }
+  .ab-danke p{ text-align:center; }
+  .ab-danke-mistel{ width:min(9.5rem,42vw); margin:0 auto 4px; }
+  .ab-danke-tuer{ width:min(9rem,40vw); margin:18px auto 0; }
+  .ab-raum .prose{ text-align:center; margin-inline:auto; line-height:1.8; }
+  .ab-raum-liste{ list-style:none; padding:0; margin:26px auto 0; max-width:30rem; display:grid; gap:18px; }
+  .ab-raum-liste li{ display:grid; grid-template-columns:16px 1fr; gap:14px; align-items:baseline; font-family:"Cormorant Garamond",serif; font-style:italic; font-size:1.25rem; line-height:1.45; color:var(--on-deep, #F1EDE2); }
+  .ab-raum-liste .pkt{ width:9px; height:9px; border-radius:50%; background:#F2C46B; box-shadow:0 0 10px 3px rgba(242,196,107,.45); transform:translateY(-2px); }
+  .ab-raum-link{ text-align:center; margin-top:26px; }
+  .ab-termin{ text-align:center; max-width:420px; margin:0 auto 26px; font-size:.95rem; }
+  .ab-ich{ display:flex; gap:16px; align-items:center; margin-top:34px; text-align:left; }
+  .ab-ich img{ width:4.2rem; height:4.2rem; border-radius:50%; object-fit:cover; flex:none; }
+  .ab-ich p{ margin:0; font-size:1.0625rem; line-height:1.55; }
+
+  html[data-bewegung="reduziert"] .kerze-bild .flamme, html[data-bewegung="reduziert"] .kerze-bild .schein{ animation:none; }
+  html[data-bewegung="reduziert"] .ab-schnee{ display:none; }
+  html[data-bewegung="reduziert"] .kz i, html[data-bewegung="reduziert"] .kz b{ animation:none !important; } html[data-bewegung="reduziert"] .licht.aus .kz i{ opacity:0; }
+  @media (prefers-reduced-motion: reduce){ .kerze-bild .flamme, .kerze-bild .schein{ animation:none; } .ab-schnee{ display:none; } .kz i{ animation:none; } .licht.aus .kz i{ animation:none; opacity:0; } .licht.aus .kz b{ animation:none; } }
+  [data-auf]{ opacity:0; transform:translateY(18px); transition:opacity .9s ease, transform .9s ease; }
+  [data-auf].da{ opacity:1; transform:none; }
+  html[data-bewegung="reduziert"] [data-auf]{ opacity:1; transform:none; filter:none; transition:none; }
+  @media (prefers-reduced-motion: reduce){ [data-auf]{ opacity:1; transform:none; transition:none; } }
+</style>
+</head>
+<body data-basis="../">
+<a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a>
+<header class="site">
+  <div class="wrap header-row">
+    <a class="brandmark" aria-label="Mareike Krohnen, Rooted Feminine — Startseite" href="../">
+      <img src="../assets/media/c72e1082ad.png" alt="" aria-hidden="true">
+      <span class="word">Mareike Krohnen</span>
+    </a>
+    <nav class="pages" aria-label="Hauptnavigation">
+      <div class="dd ist-aktiv">
+        <button class="dd-knopf" type="button" aria-expanded="false" aria-controls="menue-rooted">Rooted Feminine</button>
+        <div class="dd-flaeche" id="menue-rooted"><a class="kl" href="../breathing-bones/"><span class="kl-t">Breathing Bones</span><span class="kl-d">Für dich allein · 12 Monate</span><span class="kl-s">Wenn alles zu viel ist, atmest du mit mir. Meine Stimme ist da, wann immer du sie brauchst.</span></a><a class="kl" href="../tarot/"><span class="kl-t">Rooted Tarot</span><span class="kl-d">3 Ziehungen · 90 Tage · 12,99 €</span><span class="kl-s">Drei Ziehungen, die aufeinander aufbauen. Du nimmst dir die Zeit, die du brauchst.</span></a><a class="kl" href="../lenormand/"><span class="kl-t">Rooted Lenormand</span><span class="kl-d">3 Ziehungen · 90 Tage · 12,99 €</span><span class="kl-s">Drei Ziehungen mit den Lenormand-Karten, die aufeinander aufbauen.</span></a><a class="kl" href="../breathwork/" aria-current="page"><span class="kl-t">Breathwork live</span><span class="kl-d">In der Gruppe · über Zoom</span><span class="kl-s">Eine transformative Session. Wir gehen gemeinsam tiefer, als es eine App je kann.</span></a><a class="kl" href="../premium-begleitung/"><span class="kl-t">Begleitung 1:1</span><span class="kl-d">Kennenlern-Call kostenlos · dann 12 Wochen</span><span class="kl-s">Wir fangen mit einem Gespräch an. Und wenn es sich richtig anfühlt, gehen wir zwölf Wochen zusammen.</span></a><a class="kl" href="../mehr-raum/"><span class="kl-t">Mehr Raum im Alltag</span><span class="kl-d">Mit KI · gerade in Erprobung</span><span class="kl-s">Du bleibst du. Wir schauen gemeinsam, wo dich KI entlasten kann, damit wieder Platz für dich ist.</span></a></div>
+      </div>
+      <a href="../ueber-mich/">Über mich</a>
+      <div class="dd">
+        <button class="dd-knopf" type="button" aria-expanded="false" aria-controls="menue-ankommen">Zum Ankommen</button>
+        <div class="dd-flaeche" id="menue-ankommen"><a class="kl" href="../funktionsmodus-test/"><span class="kl-t">Selbsttest</span><span class="kl-d">Ein paar Minuten</span><span class="kl-s">Wie geht es dir gerade wirklich? Der Test zeigt dir, wo du im Moment stehst.</span></a><a class="kl" href="../audio-optin/"><span class="kl-t">Atem als Werkzeug</span><span class="kl-d">Zum Anhören</span><span class="kl-s">Für die Momente, in denen du nur noch im Kopf bist. Damit du wieder spürst, dass dein Körper da ist.</span></a><a class="kl" href="../podcast/"><span class="kl-t">Podcast</span><span class="kl-d">Zum Nebenbei-Hören</span><span class="kl-s">Geschichten aus meinem Alltag. Und einmal im Monat eine Breathwork-Session.</span></a><a class="kl" href="../brand-your-voice/"><span class="kl-t">Brand your Voice</span><span class="kl-d">Der Guide</span><span class="kl-s">Wie du deiner KI beibringst, so zu schreiben, wie du sprichst. Posts und Mails werden leichter, und sie klingen trotzdem nach dir.</span></a></div>
+      </div>
+      <a href="../kontakt/">Kontakt</a>
+    </nav>
+    <div class="header-aktionen">
+      <button class="sound-toggle" id="bg-music-toggle" type="button" aria-pressed="false" aria-label="Hintergrundmusik abspielen">
+      <svg id="bg-music-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9v6h4l5 5V4L8 9H4Z"></path>
+        <path d="M16 9l5 6M21 9l-5 6"></path>
+      </svg>
+      <svg id="bg-music-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;">
+        <path d="M4 9v6h4l5 5V4L8 9H4Z"></path>
+        <path d="M16.5 8.5a5 5 0 0 1 0 7"></path>
+        <path d="M19 6a8.5 8.5 0 0 1 0 12"></path>
+      </svg>
+    </button>
+    <button class="ansicht-toggle" id="ansicht-toggle" type="button" aria-expanded="false" aria-controls="ansicht-panel" aria-label="Darstellung anpassen, Schrift und Kontrast">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"></path>
+        <circle cx="12" cy="12" r="2.6"></circle>
+      </svg>
+    </button>
+    </div>
+    <div class="ansicht-panel" id="ansicht-panel" hidden>
+      <p class="ansicht-titel">Darstellung</p>
+      <div class="ansicht-zeile">
+        <span id="lbl-schrift">Schriftgr&ouml;&szlig;e</span>
+        <span class="ansicht-knoepfe" role="group" aria-labelledby="lbl-schrift">
+          <button type="button" data-schrift="normal" aria-pressed="true">Normal</button>
+          <button type="button" data-schrift="gross" aria-pressed="false">Gro&szlig;</button>
+          <button type="button" data-schrift="groesser" aria-pressed="false">Sehr gro&szlig;</button>
+        </span>
+      </div>
+      <div class="ansicht-zeile">
+        <span id="lbl-kontrast">St&auml;rkerer Kontrast</span>
+        <span class="ansicht-knoepfe" role="group" aria-labelledby="lbl-kontrast">
+          <button type="button" data-kontrast="aus" aria-pressed="true">Aus</button>
+          <button type="button" data-kontrast="hoch" aria-pressed="false">An</button>
+        </span>
+      </div>
+      <div class="ansicht-zeile">
+        <span id="lbl-bewegung">Bewegung reduzieren</span>
+        <span class="ansicht-knoepfe" role="group" aria-labelledby="lbl-bewegung">
+          <button type="button" data-bewegung="normal" aria-pressed="true">Aus</button>
+          <button type="button" data-bewegung="reduziert" aria-pressed="false">An</button>
+        </span>
+      </div>
+      <p class="ansicht-hinweis">Die Einstellung bleibt in deinem Browser gespeichert. Es werden keine Daten an mich oder Dritte &uuml;bertragen.</p>
+    </div>
+  </div>
+</header>
+
+<main id="inhalt" tabindex="-1" class="abend">
+<section class="page is-active" id="page-abend" data-page="abend">
+
+    <div class="band cream">
+      <div class="wrap page-hero ab-hero">
+        <div class="ab-motiv"><svg class="motiv motiv-fenster an" viewBox="0 0 220 220" role="img" aria-label="Gezeichnetes Rundbogenfenster mit dunklen Stahlsprossen, dahinter warmes Licht, davor fallen Schneeflocken">
+  <defs>
+    <radialGradient id="f-schein"><stop offset="0" stop-color="#FFE9B0" stop-opacity=".55"/><stop offset=".55" stop-color="#F2C46B" stop-opacity=".18"/><stop offset="1" stop-color="#F2C46B" stop-opacity="0"/></radialGradient>
+    <radialGradient id="f-licht" cx=".45" cy=".62" r=".78"><stop offset="0" stop-color="#FFEBB8"/><stop offset=".55" stop-color="#F5C26C"/><stop offset="1" stop-color="#D98E45"/></radialGradient>
+    <linearGradient id="f-stahl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5A605A"/><stop offset="1" stop-color="#2E322E"/></linearGradient>
+    <linearGradient id="f-bank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9CCC2"/><stop offset="1" stop-color="#9DA296"/></linearGradient>
+  </defs>
+  <circle class="glow" cx="110" cy="104" r="98" fill="url(#f-schein)"/>
+  <path d="M52 176 V94 a58 58 0 0 1 116 0 V176 Z" fill="url(#f-licht)"/>
+  <g opacity=".2" fill="#7A4A2A"><path d="M126 176c0-15 8-23 17-23s17 8 17 23Z"/></g>
+  <g fill="none" stroke="url(#f-stahl)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M52 176 V94 a58 58 0 0 1 116 0 V176 Z" stroke-width="7"/>
+    <path d="M52 94 H168" stroke-width="4"/>
+    <path d="M110 94 L110 36 M110 94 L69 53 M110 94 L151 53" stroke-width="3.5"/>
+    <path d="M82 94 a28 28 0 0 1 56 0" stroke-width="3"/>
+    <path d="M90.7 94 V176 M129.3 94 V176" stroke-width="4"/>
+    <path d="M52 121 H168 M52 148 H168" stroke-width="4"/>
+  </g>
+  <g fill="#7A807A"><circle cx="90.7" cy="121" r="1.5"/><circle cx="129.3" cy="121" r="1.5"/><circle cx="90.7" cy="148" r="1.5"/><circle cx="129.3" cy="148" r="1.5"/><circle cx="110" cy="94" r="2"/></g>
+  <g stroke="#FFF6DC" stroke-width="2" opacity=".35" stroke-linecap="round"><path d="M58 116 l10 -10"/><path d="M136 142 l12 -12"/><path d="M118 84 l8 -8"/></g>
+  <rect x="42" y="176" width="136" height="12" rx="2" fill="url(#f-bank)"/>
+  <rect x="42" y="188" width="136" height="3" fill="#000" opacity=".18"/>
+  <g transform="translate(70 176)"><rect x="-5" y="-15" width="10" height="15" rx="2" fill="#FBF8F2"/><path class="fl" d="M0 -16c-4-3-2.5-8 0-11 2.5 3 4 8 0 11Z" fill="#E8963F"/></g>
+  <path d="M136 176c0-9 5-13 11-13s11 4 11 13Z" fill="#9DA296" stroke="#6F746A" stroke-width="1"/>
+  <g fill="#8FA27C"><path d="M147 163c-7-5-7-14-1-19 5 6 5 14 1 19Z"/><path d="M148 163c3-8 11-10 16-7-3 6-10 8-16 7Z"/><path d="M146 163c-4-7-12-8-16-5 3 6 10 7 16 5Z"/></g>
+  <g class="flocken" fill="#FBF8F2"><circle cx="38" cy="66" r="2"/><circle cx="184" cy="54" r="1.7"/><circle cx="32" cy="124" r="1.5"/><circle cx="190" cy="112" r="2"/><circle cx="42" cy="160" r="1.4"/><circle cx="180" cy="152" r="1.6"/></g>
+</svg>
+</div>
+        <a class="hinweis-pille" href="#anmeldung"><span aria-hidden="true">✦</span> <span id="pille-text">Di 29.12., 19 Uhr · ein Geschenk</span> <span aria-hidden="true">→</span></a>
+        <p class="eyebrow">Ein Abend zum Jahresende</p>
+        <h1>Was darf gehen,<br><span class="script">was darf bleiben</span></h1>
+        <p class="unterzeile">Einfach mal Raum für alles, was dieses Jahr keinen Platz hatte.</p>
+        <a class="btn solid" style="border-color:var(--deep); background:var(--deep); color:var(--on-deep);" href="#anmeldung">Platz sichern</a>
+        <p class="wann">Online über Zoom · kostenlos</p>
+      </div>
+    </div>
+
+    <div class="band panel">
+      <div class="wrap" style="max-width:640px;">
+        <p class="note-box ab-vorweg" data-auf data-langsam>Gleich vorweg, das ist kein Workshop. Und auch kein Abend, an dem wir das Jahr Revue passieren lassen, das kommt sowieso von allein. Der Name ist auch bewusst nicht stylisch. Ich finde, umso stylischer ein Name ist, umso fremder kann sich etwas anfühlen.</p>
+        <img class="ab-bild" data-auf src="../assets/media/abend-augenzu.jpg" alt="Mareike Krohnen im weichen rosa Schal, die Augen geschlossen, ein leises Lächeln">
+        <div class="prose" style="text-align:left; margin-inline:0;">
+          <p data-auf>Ich glaube, nicht nur ich hab das Gefühl, dass dieses Jahr herausfordernd war, auf eine ganz eigene Art. Wir nehmen viel mit. Aber wir dürfen auch viel dalassen.</p>
+          <p class="ab-gross" data-auf><span class="marker">Das, was wir nicht tragen müssen.</span> Das, was wir halten, weil wir meinen, wir müssten es halten. Die Stellen, an denen wir funktionieren, obwohl wir gar nicht müssten.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="band deep ab-lichter" aria-labelledby="lichter-titel">
+      <div class="ab-schnee" id="schnee" aria-hidden="true"></div>
+      <div class="wrap">
+
+        <svg class="kerze-bild" viewBox="0 0 120 170" aria-hidden="true">
+          <defs><radialGradient id="kerzenschein"><stop offset="0" stop-color="#FFE9B0" stop-opacity=".95"/><stop offset=".4" stop-color="#F2C46B" stop-opacity=".45"/><stop offset="1" stop-color="#F2C46B" stop-opacity="0"/></radialGradient></defs>
+          <circle class="schein" cx="60" cy="44" r="46" fill="url(#kerzenschein)"/>
+          <path d="M34 82c0-4 4-6 26-6s26 2 26 6v74c0 5-6 8-26 8s-26-3-26-8Z" fill="#FBF8F2" stroke="#788664" stroke-width="1.4"/>
+          <path d="M34 84c8 4 44 4 52 0" fill="none" stroke="#788664" stroke-width="1.1" opacity=".6"/>
+          <path d="M60 78v-9" stroke="#27332C" stroke-width="1.6" stroke-linecap="round"/>
+          <path class="flamme" d="M60 69c-9-7-5-19 0-27 5 8 9 20 0 27Z" fill="#E8B85A"/>
+          <path d="M60 67c-4-3-2.4-9 0-12.5 2.4 3.5 4 9.5 0 12.5Z" fill="#FFF6DC"/>
+        </svg>
+        <h2 id="lichter-titel">Was darf heute schon gehen?</h2>
+        <p class="leise">Tipp an und puste aus, was du nicht mehr tragen magst.</p>
+        <div class="lichter" id="lichter">
+          <button class="licht" type="button"><span class="kz" aria-hidden="true"><i></i><b></b></span>die Starke sein</button>
+          <button class="licht" type="button"><span class="kz" aria-hidden="true"><i></i><b></b></span>alles allein halten</button>
+          <button class="licht" type="button"><span class="kz" aria-hidden="true"><i></i><b></b></span>funktionieren</button>
+          <button class="licht" type="button"><span class="kz" aria-hidden="true"><i></i><b></b></span>kämpfen</button>
+          <button class="licht" type="button"><span class="kz" aria-hidden="true"><i></i><b></b></span>alles verstehen müssen</button>
+          <button class="licht" type="button"><span class="kz" aria-hidden="true"><i></i><b></b></span>was nicht meins ist</button>
+        </div>
+        <p class="danach" id="danach" aria-live="polite"></p>
+        <button class="nochmal" type="button" id="nochmal" hidden>Kerzen wieder anzünden</button>
+      </div>
+    </div>
+
+    <div class="band cream">
+      <div class="wrap" style="max-width:640px;">
+        <img class="ab-bild breit" data-auf src="../assets/media/abend-daemmerung.jpg" alt="Abenddämmerung über einer Winterwiese, am Horizont ein Streifen Rot">
+        <div class="prose ab-luftig" style="text-align:left; margin-inline:0;">
+          <p data-auf>Gerade kurz vor dem Jahresende ist oft so viel da. Man kann es gar nicht beziffern, es fühlt sich einfach nach viel an. An diesem Abend geben wir diesem Viel mal Boden. Wir atmen zusammen und dein Körper darf zeigen, was da ist, ohne dass du alles mit dem Kopf verstehen musst.</p>
+          <p class="ab-fragen" data-auf>Was ist meins, was ist nicht meins? Was darf gehen, was darf bleiben? Was nehme ich mit ins neue Jahr? Und was hat mich dieses Jahr so gefordert, dass ich im Nachhinein eigentlich stolz darauf sein kann?</p>
+          <p data-auf>Du musst an diesem Abend nicht die Starke sein. Du musst nichts überstehen und nicht kämpfen. Stark sein darf da sein, weich sein auch.</p>
+          <p data-auf>Und wenn gerade gar nichts da ist, auch gut. Dann nimm dir den Raum einfach nur so.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="band deep ab-raum" aria-labelledby="raum-titel">
+      <div class="wrap">
+        <div class="page-hero" style="padding-bottom:6px;">
+          <p class="eyebrow">Für den Abend</p>
+          <h2 id="raum-titel">Dein Raum für den Abend</h2>
+        </div>
+        <div class="prose" data-auf>
+          <p>Der Abend dauert ungefähr eineinhalb Stunden, also 60 bis 90 Minuten. Schaff dir für diese Zeit einen Raum, in dem du ungestört bist und dich wohlfühlst. So einen kleinen Rückzugsort nur für dich.</p>
+        </div>
+        <ul class="ab-raum-liste" data-auf>
+          <li><span class="pkt" aria-hidden="true"></span>Leg dir eine Decke bereit und, wenn du magst, ein Kissen.</li>
+          <li><span class="pkt" aria-hidden="true"></span>Zünd dir eine Kerze an oder mach dir einen Duft an, den du gern riechst.</li>
+          <li><span class="pkt" aria-hidden="true"></span>Stell dir etwas zu trinken hin.</li>
+          <li><span class="pkt" aria-hidden="true"></span>Leg dir etwas zum Schreiben daneben.</li>
+          <li><span class="pkt" aria-hidden="true"></span>Öffne den Zoom-Link schon ein paar Minuten vorher, dann bist du einfach da, wenn es losgeht.</li>
+        </ul>
+        <p class="leise ab-raum-link" data-auf>Den Link bekommst du per Mail.</p>
+      </div>
+    </div>
+
+    <div class="band panel" id="anmeldung">
+      <div class="wrap" style="max-width:640px;">
+        <div class="page-hero" style="padding-block:0 18px;">
+          <p class="eyebrow">Dein Platz</p>
+          <h2>Was darf gehen, was darf bleiben</h2>
+        </div>
+        <img class="ab-bild" data-auf src="../assets/media/abend-blick.jpg" alt="Mareike Krohnen im rosa Schal, lächelt in die Kamera">
+        <p class="note-box ab-termin" data-abend="offen" style="background:var(--panel-2);"><strong>Dienstag, 29.12., 19 Uhr</strong><br>Online über Zoom · kostenlos</p>
+        <p class="note-box ab-termin" data-abend="vorbei" hidden style="background:var(--panel-2);">Der Abend war am 29.12. Trag dich für meinen Newsletter ein, dann erfährst du vom nächsten.</p>
+        <div class="prose" data-abend="offen" style="text-align:left; margin-inline:0; margin-bottom:30px;"><p>Den Abend schenk ich dir. Trag dich unten ein, den Zoom-Link schick ich dir per Mail, und am 29. erinnere ich dich noch mal.</p></div>
+        <div id="sib-form-container-abend" data-abend="offen" style="text-align:left;">
+          <div id="error-message-abend" class="sib-form-message-panel" role="alert" style="border-left:3px solid #b3261e; padding:10px 0 10px 20px; margin:8px 0 16px; font-size:1.05rem; line-height:1.6; color:var(--ink); text-align:left;">
+            Deine Anmeldung konnte nicht gespeichert werden. Bitte versuche es erneut.
+          </div>
+          <div id="success-message-abend" class="sib-form-message-panel ab-danke" role="status">
+            
+            <p style="font-size:1.35rem; line-height:1.3; color:var(--ink); margin:0 0 8px;">Fast geschafft.</p>
+            <p style="font-size:1.05rem; line-height:1.6; color:var(--ink); margin:0;">Ich hab dir gerade eine Mail geschickt. Klick dort einmal auf „Ja, ich bin dabei“, dann ist dein Platz sicher und der Zoom-Link kommt gleich hinterher. Falls nichts ankommt, schau kurz in den Spam-Ordner.</p>
+            
+          </div>
+
+          <form id="sib-form-abend" class="contact" method="POST" action="BREVO_FORMULAR_URL" data-type="subscription">
+            <div class="field full"><label for="EMAIL_AB">E-Mail-Adresse*</label><input type="text" id="EMAIL_AB" name="EMAIL" autocomplete="off" value="" placeholder="deine@email.de" data-required="true" required></div>
+            <div class="field"><label for="VORNAME_AB">Vorname*</label><input type="text" id="VORNAME_AB" name="VORNAME" maxlength="200" autocomplete="off" placeholder="Dein Vorname" data-required="true" required></div>
+            <div class="field"><label for="NACHNAME_AB">Nachname*</label><input type="text" id="NACHNAME_AB" name="NACHNAME" maxlength="200" autocomplete="off" placeholder="Dein Nachname" data-required="true" required></div>
+
+            <div class="full" style="display:flex; gap:10px; align-items:flex-start; text-align:left;">
+              <input type="checkbox" id="OPT_IN_AB" name="OPT_IN" value="1" required style="margin-top:4px; accent-color:var(--accent); flex:none;">
+              <label for="OPT_IN_AB" style="font-family:'Jost',sans-serif; font-size:0.7812rem; line-height:1.6; color:var(--muted);">
+                Ich willige ein, dass meine Daten f&uuml;r die Anmeldung zum Abend am 29.12. gespeichert werden und ich per E-Mail den Zoom-Zugang und eine Erinnerung bekomme. Hinweise dazu in der <a style="display:inline; padding:0; background:none; border:none; color:inherit; text-decoration:underline; cursor:pointer; font:inherit;" href="../datenschutz/">Datenschutzerkl&auml;rung</a>.
+              </label>
+            </div>
+
+            <div class="full" style="display:flex; gap:10px; align-items:flex-start; text-align:left;">
+              <input type="checkbox" id="WILL1_AB" name="WILL1" value="1" style="margin-top:4px; accent-color:var(--accent); flex:none;">
+              <label for="WILL1_AB" style="font-family:'Jost',sans-serif; font-size:0.7812rem; line-height:1.6; color:var(--muted);">
+                Ich m&ouml;chte zus&auml;tzlich E-Mails mit Impulsen, Angeboten und Informationen zu Coaching, Workshops und digitalen Produkten erhalten. Jederzeit widerrufbar.
+              </label>
+            </div>
+
+            <div class="submit-row">
+              <button class="btn solid" style="border-color:var(--deep); background:var(--deep); color:var(--on-deep);" form="sib-form-abend" type="submit">
+                Kostenlos anmelden
+              </button>
+            </div>
+
+            <input type="text" name="email_address_check" value="" class="input--hidden" style="display:none;">
+            <input type="hidden" name="locale" value="de">
+          </form>
+        </div>
+
+        <div class="ab-ich">
+          <img src="../assets/media/mareike-rund.jpg" alt="" aria-hidden="true">
+          <p>Ich bin Mareike, Coachin für Körperbewusstsein und Entlastung im Alltag und ausgebildet in Embodied Breathwork®.</p>
+        </div>
+      </div>
+    </div>
+
+</section>
+</main>
+
+<div class="blase" id="blase" data-abend="offen"><a href="../kontakt/">Frage zum Abend? Schreib mir.</a><img class="blase-bild" src="../assets/media/mareike-rund.jpg" alt="" width="48" height="48"></div>
+
+<footer class="site">
+  <div class="divider-wave" aria-hidden="true">
+    <svg viewBox="0 0 400 32" preserveAspectRatio="none">
+      <path d="M0,20 C18,9 32,28 52,17 C72,7 88,26 108,15 C128,5 144,24 164,19 C184,13 198,8 218,17 C238,25 252,11 272,15 C292,19 306,6 326,13 C346,19 360,25 400,17" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path>
+    </svg>
+  </div>
+  <div class="wrap" style="max-width:340px; padding-block:8px 22px; border-bottom:1px solid rgba(241,237,226,0.14); margin-bottom:20px; text-align:center;">
+    <p class="eyebrow" style="margin-bottom:4px; font-size:0.7812rem;">Newsletter</p>
+    <p style="font-family:'Cormorant Garamond', serif; font-style:italic; font-size:0.9062rem; color:var(--on-deep); margin-bottom:14px;">Ab und zu ein Brief von mir. Eine Szene aus meinem Alltag, eine Erkenntnis, eine Einladung.</p>
+
+    <div id="sib-form-container">
+      <div id="error-message" class="sib-form-message-panel" role="alert" style="font-size:1rem; line-height:1.6; color:#e8b4b4; margin-bottom:8px;">
+        Deine Anmeldung konnte nicht gespeichert werden. Bitte versuche es erneut.
+      </div>
+      <div id="success-message" class="sib-form-message-panel" role="status" style="font-size:1rem; line-height:1.6; color:var(--on-deep); border-left:3px solid var(--accent); padding:10px 0 10px 16px; margin:8px 0 12px; text-align:left;">
+        <strong style="display:block; font-size:1.2rem; font-weight:400; margin-bottom:6px;">Fast geschafft.</strong>Ich hab dir gerade eine Mail geschickt. Klick dort einmal auf &bdquo;Ja, ich bin dabei&ldquo;. Falls nichts ankommt, schau kurz in den Spam-Ordner.
+      </div>
+
+      <form id="sib-form" method="POST" action="https://ac66b6a3.sibforms.com/serve/MUIFAKpcaHHEFdkC4iX4Wgi1te3cpuqxYq5pKEk6igS5VQDihOsC7f4tPJuiAIg3ujiYUZC-YVCPF7bC3z3XnJY1776GjM9hP7NvOfV6zDg_tbqmkGMAkp9Z3Cpx5w9spd922emcgEiEWBNDQhxb-gFpkO18Fb9zknma6AfrXz3_RcNLehjWdvZxAnhoVWzs8-X1Mflv6ylKxcAlEQ==" data-type="subscription">
+        <div style="display:flex; flex-direction:column; gap:8px; text-align:left;">
+          <input class="input" type="text" id="EMAIL" name="EMAIL" autocomplete="off" value="" placeholder="Deine E-Mail-Adresse" data-required="true" required>
+          <div style="display:flex; gap:8px;">
+            <input class="input" maxlength="200" type="text" id="VORNAME" name="VORNAME" autocomplete="off" placeholder="Vorname" data-required="true" required style="flex:1; min-width:0;">
+            <input class="input" maxlength="200" type="text" id="NACHNAME" name="NACHNAME" autocomplete="off" placeholder="Nachname" data-required="true" required style="flex:1; min-width:0;">
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px; align-items:flex-start; margin-top:10px; text-align:left;">
+          <input type="checkbox" id="OPT_IN" name="OPT_IN" value="1" required style="margin-top:3px; accent-color:var(--accent); flex:none; width:13px; height:13px;">
+          <label for="OPT_IN" style="font-family:'Jost',sans-serif; font-size:0.7812rem; line-height:1.5; color:var(--on-deep-muted);">
+            Ich möchte den Newsletter erhalten und akzeptiere die <a style="display:inline; padding:0; background:none; border:none; color:inherit; text-decoration:underline; cursor:pointer; font:inherit;" href="../datenschutz/">Datenschutzerklärung</a>. Abbestellen jederzeit möglich.
+          </label>
+        </div>
+
+        <div style="display:flex; justify-content:center; margin-top:14px;">
+          <button class="sib-form-block__button sib-form-block__button-with-loader" style="font-family:'Jost',sans-serif; font-size:0.7812rem; letter-spacing:.14em; text-transform:uppercase; color:var(--on-deep); background-color:transparent; border:1px solid var(--on-deep-muted); border-radius:2px; padding:10px 20px; cursor:pointer;" form="sib-form" type="submit">
+            <svg class="icon clickable__icon progress-indicator__icon sib-hide-loader-icon" viewBox="0 0 512 512" style="width:11px; height:11px; margin-right:5px; vertical-align:-1px;">
+              <path d="M460.116 373.846l-20.823-12.022c-5.541-3.199-7.54-10.159-4.663-15.874 30.137-59.886 28.343-131.652-5.386-189.946-33.641-58.394-94.896-95.833-161.827-99.676C261.028 55.961 256 50.751 256 44.352V20.309c0-6.904 5.808-12.337 12.703-11.982 83.556 4.306 160.163 50.864 202.11 123.677 42.063 72.696 44.079 162.316 6.031 236.832-3.14 6.148-10.75 8.461-16.728 5.01z"></path>
+            </svg>
+            In Verbindung bleiben
+          </button>
+        </div>
+
+        <input type="text" name="email_address_check" value="" class="input--hidden" style="display:none;">
+        <input type="hidden" name="locale" value="de">
+      </form>
+    </div>
+  </div>
+
+  <div class="wrap flinks">
+    <span>© 2026 Mareike Krohnen · Rooted Feminine™</span>
+    <a class="flink" href="../impressum/">Impressum</a>
+    <a class="flink" href="../datenschutz/">Datenschutz</a>
+            <a class="flink" href="../agb/">AGB</a>
+            <a class="flink" href="../widerruf/">Widerruf</a>
+            <a class="flink" href="../vertrag-widerrufen/">Vertrag widerrufen</a>
+  </div>
+  <div class="wrap flinks" style="margin-top:-2px;">
+    <a href="https://instagram.com/mareike_krohnen" target="_blank" rel="noopener" aria-label="Instagram" style="color:var(--on-deep-muted); display:inline-flex;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="17" height="17"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"></circle></svg>
+    </a>
+    <a href="https://www.linkedin.com/in/mareike-krohnen/" target="_blank" rel="noopener" aria-label="LinkedIn" style="color:var(--on-deep-muted); display:inline-flex;">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.44-2.14 2.94v5.66H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"></path></svg>
+    </a>
+  </div>
+  <div class="wrap" style="margin-top:2px; opacity:.7; font-size:0.7812rem;">
+    Branding &amp; Webdesign by Mareike Krohnen
+  </div>
+</footer>
+<script>
+(function(){
+  /* Datum: Vorschau mit ?heute=2026-12-30 */
+  var q=new URLSearchParams(location.search).get('heute');
+  var d=q?new Date(q+'T12:00:00'):new Date();
+  var heute=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+  if(heute>20261229){
+    document.querySelectorAll('[data-abend="offen"]').forEach(function(e){ e.hidden=true; e.style.display='none'; });
+    document.querySelectorAll('[data-abend="vorbei"]').forEach(function(e){ e.hidden=false; });
+    var pt=document.getElementById('pille-text'); if(pt) pt.textContent='Der Abend war am 29.12.';
+  } else {
+    var tage=Math.round((new Date('2026-12-29T12:00:00')-new Date(d.getFullYear(),d.getMonth(),d.getDate(),12))/864e5);
+    var pt=document.getElementById('pille-text');
+    if(pt && tage===0) pt.textContent='Heute, 19 Uhr · ein Geschenk';
+    else if(pt && tage===1) pt.textContent='Morgen, 19 Uhr · ein Geschenk';
+  }
+
+  /* sanft einblenden */
+  var auf=document.querySelectorAll('[data-auf]');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('da'); io.unobserve(x.target); } }); },{rootMargin:'0px 0px -30px 0px'});
+    auf.forEach(function(e){ io.observe(e); });
+  } else auf.forEach(function(e){ e.classList.add('da'); });
+  function pruefe(){ auf.forEach(function(e){ if(!e.classList.contains('da') && e.getBoundingClientRect().top < innerHeight-30) e.classList.add('da'); }); }
+  addEventListener('scroll', pruefe, {passive:true}); addEventListener('load', pruefe); pruefe();
+
+  /* leiser Schnee */
+  var s=document.getElementById('schnee'), h='';
+  for(var i=0;i<26;i++){ h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;--g:'+(2+Math.random()*4).toFixed(1)+'px;--d:'+(9+Math.random()*9).toFixed(1)+'s;--v:-'+(Math.random()*16).toFixed(1)+'s;--x:'+(-30+Math.random()*60).toFixed(0)+'px"></i>'; }
+  s.innerHTML=h;
+
+  /* Kerzen: antippen, Flamme geht aus, leises Auspusten */
+  /* Mareikes echtes Auspusten (aufgenommen 10.12.2026) */
+  var pustTon=new Audio('../assets/media/abend-pusten.mp3'); pustTon.preload='auto';
+  function pusten(){
+    try{ var a=pustTon.cloneNode(); a.volume=.4; a.play().catch(function(){}); }catch(e){}
+  }
+  var saetze=['Darf gehen.','Du musst das nicht mehr tragen.','Weg damit, ganz in Ruhe.','Darf weiterziehen.','Leichter.','Und du bist trotzdem genug.'];
+  var n=0, alle=document.querySelectorAll('.licht'), danach=document.getElementById('danach'), nochmal=document.getElementById('nochmal');
+  alle.forEach(function(b){
+    b.addEventListener('click',function(){
+      if(b.classList.contains('aus')) return;
+      pusten();
+      b.classList.add('aus'); b.setAttribute('aria-pressed','true');
+      danach.classList.remove('neu'); void danach.offsetWidth; danach.textContent=saetze[n % saetze.length]; danach.classList.add('neu'); n++;
+      if(n>=alle.length){ setTimeout(function(){ danach.classList.remove('neu'); void danach.offsetWidth; danach.textContent='Und was darf bleiben? Das schauen wir uns am 29. zusammen an.'; danach.classList.add('neu'); nochmal.hidden=false; },1800); }
+    });
+  });
+  nochmal.addEventListener('click',function(){
+    alle.forEach(function(b){ b.classList.remove('aus'); b.removeAttribute('aria-pressed'); });
+    n=0; danach.textContent=''; nochmal.hidden=true;
+  });
+})();
+</script>
+<audio id="bg-music" loop preload="none" src="../assets/media/abend-musik.mp3"></audio>
+<script src="../assets/app.js"></script>
+<script>
+/* Musik: sanft an beim ersten Antippen, oben wieder ausschaltbar */
+(function(){
+  var m=document.getElementById('bg-music'), k=document.getElementById('bg-music-toggle'); if(!m||!k) return;
+  var aus=false; try{ aus=sessionStorage.getItem('abend-musik')==='aus'; }catch(e){}
+  k.addEventListener('click',function(){ setTimeout(function(){ try{ sessionStorage.setItem('abend-musik', m.paused?'aus':'an'); }catch(e){} },50); });
+  function los(ev){
+    document.removeEventListener('pointerdown',los,true); document.removeEventListener('keydown',los,true);
+    if(aus || !m.paused || (ev && k.contains(ev.target))) return;
+    k.click(); m.volume=0; var v=0, t=setInterval(function(){ v+=.01; m.volume=Math.min(v,.3); if(v>=.3) clearInterval(t); },80);
+  }
+  document.addEventListener('pointerdown',los,true); document.addEventListener('keydown',los,true);
+})();
+</script>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a664c9414f3c4eb3bcefd966e249e983"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
