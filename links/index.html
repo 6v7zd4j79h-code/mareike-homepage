@@ -72,16 +72,28 @@
   @keyframes lk-fallen{ 0%{ transform:translate(0,0) rotate(0deg); } 50%{ transform:translate(var(--x,20px),55vh) rotate(160deg); } 100%{ transform:translate(0,110vh) rotate(320deg); } }
 
   .lk-feuerwerk{ position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
-  .lk-rakete{ position:absolute; width:0; height:0; }
-  .lk-rakete i{ position:absolute; left:0; top:0; width:3px; height:var(--l,26px); border-radius:3px;
-    background:linear-gradient(to top, transparent, var(--c,#F3DFA8)); transform-origin:50% 0;
-    opacity:0; animation:lk-platzen var(--d,3.6s) ease-out infinite; animation-delay:var(--v,0s); }
-  @keyframes lk-platzen{
-    0%,8%{ opacity:0; transform:rotate(var(--r)) translateY(0) scaleY(.2); }
-    14%{ opacity:1; }
-    40%{ opacity:.9; transform:rotate(var(--r)) translateY(calc(var(--l,26px) * 1.6)) scaleY(1); }
-    62%,100%{ opacity:0; transform:rotate(var(--r)) translateY(calc(var(--l,26px) * 2.4)) scaleY(.4); } }
-  @media (prefers-reduced-motion: reduce){ .lk-flocke,.lk-kugel{ animation:none; } .lk-flocke{ top:auto; } .lk-rakete i{ animation:none; opacity:.8; transform:rotate(var(--r)) translateY(calc(var(--l,26px) * 1.6)); } }
+  .lk-rak{ position:absolute; bottom:0; width:0; height:0; }
+  .lk-spur{ position:absolute; left:-1px; bottom:0; width:2px; height:38px; border-radius:2px;
+    background:linear-gradient(to top, transparent, rgba(243,223,168,0.5) 70%, #FFF6DC); opacity:0;
+    box-shadow:0 -2px 6px rgba(255,240,200,0.8);
+    animation:lk-steigen var(--d,6s) cubic-bezier(.25,.6,.4,1) infinite; animation-delay:var(--v,0s); }
+  .lk-knall{ position:absolute; left:0; bottom:var(--hoch); width:0; height:0; }
+  .lk-knall i{ position:absolute; left:-2px; top:-2px; width:4px; height:4px; border-radius:50%;
+    background:var(--c,#F3DFA8); box-shadow:0 0 6px 2px var(--c,#F3DFA8); opacity:0;
+    animation:lk-funken var(--d,6s) ease-out infinite; animation-delay:var(--v,0s); }
+  @keyframes lk-steigen{ 0%{ opacity:0; transform:translateY(0); } 3%{ opacity:1; }
+    24%{ opacity:1; transform:translateY(calc(-1 * var(--hoch))); } 26%,100%{ opacity:0; transform:translateY(calc(-1 * var(--hoch))); } }
+  @keyframes lk-funken{ 0%,24%{ opacity:0; transform:translate(0,0) scale(1.3); } 26%{ opacity:1; }
+    48%{ opacity:1; transform:translate(var(--dx),var(--dy)) scale(1); }
+    60%{ opacity:.8; }
+    78%,100%{ opacity:0; transform:translate(calc(var(--dx) * 1.12),calc(var(--dy) + 46px)) scale(.35); } }
+  .lk-gruss{ position:absolute; left:calc(100% - 84px); top:40px; margin:0; white-space:nowrap; transform:translate(-50%,-50%);
+    font-family:"Cormorant Garamond", Georgia, serif; font-style:italic; font-weight:400; font-size:1.3rem; line-height:1;
+    color:#F6E7BE; text-shadow:0 0 10px rgba(243,223,168,0.75), 0 0 22px rgba(232,205,140,0.45);
+    opacity:0; animation:lk-gruss-ein 1.8s cubic-bezier(.2,.8,.3,1) forwards 1.75s, lk-glimmen 4s ease-in-out infinite 3.6s; }
+  @keyframes lk-gruss-ein{ 0%{ opacity:0; filter:blur(8px); transform:translate(-50%,-50%) scale(.1); } 35%{ opacity:1; } 100%{ opacity:1; filter:blur(0); transform:translate(-50%,-50%) scale(1); } }
+  @keyframes lk-glimmen{ 0%,100%{ opacity:1; } 50%{ opacity:.72; } }
+  @media (prefers-reduced-motion: reduce){ .lk-flocke,.lk-kugel{ animation:none; } .lk-flocke{ top:auto; } .lk-spur,.lk-knall i{ animation:none; } .lk-gruss{ animation:none; opacity:1; } }
   @keyframes lk-drehen{ to{ transform:rotate(360deg); } }
   @keyframes lk-atmen{ 0%,100%{ opacity:.55; transform:scale(.97); } 50%{ opacity:1; transform:scale(1.04); } }
   @keyframes lk-funkeln{ 0%,100%{ opacity:0; transform:scale(.5) rotate(0deg); } 40%{ opacity:1; transform:scale(1) rotate(20deg); } 55%{ opacity:.35; transform:scale(.8) rotate(30deg); } 70%{ opacity:.9; } }
@@ -190,14 +202,17 @@
     s.innerHTML=h;
   }
   if(zeit==='silvester'){
-    var f=document.querySelector('.lk-feuerwerk'), farben=['#F3DFA8','#F4F1E6','#C9D6B8','#E8CD8C','#D98C96'];
-    var orte=[[12,10],[86,8],[8,42],[92,38],[50,4],[14,80],[88,76]], h='';
-    orte.forEach(function(o,n){
-      var c=farben[n%farben.length], v=r(0,4).toFixed(1), d=r(3.2,4.6).toFixed(1), l=r(16,30).toFixed(0);
-      h+='<span class="lk-rakete" style="left:'+o[0]+'%;top:'+o[1]+'%">';
-      for(var k=0;k<12;k++){ h+='<i style="--r:'+(k*30)+'deg;--c:'+c+';--v:'+v+'s;--d:'+d+'s;--l:'+l+'px"></i>'; }
-      h+='</span>';
+    var f=document.querySelector('.lk-feuerwerk'), farben=['#F3DFA8','#FFF6DC','#C9D6B8','#E8CD8C','#E6A7AF'];
+    // erste Rakete platzt oben rechts, dort erscheint danach der Gruß
+    var raketen=[['calc(100% - 84px)','calc(100vh - 40px)',0.2,6.5],['16%','calc(100vh - 150px)',2.4,7],['62%','calc(100vh - 230px)',4.1,6.8],['30%','calc(100vh - 60px)',5.6,7.4],['90%','calc(100vh - 320px)',3.2,7.2]], h='';
+    raketen.forEach(function(o,n){
+      var c=farben[n%farben.length], c2=farben[(n+2)%farben.length];
+      h+='<span class="lk-rak" style="left:'+o[0]+';--hoch:'+o[1]+';--v:'+o[2]+'s;--d:'+o[3]+'s"><b class="lk-spur"></b><span class="lk-knall">';
+      for(var k=0;k<22;k++){ var w=(k/22)*Math.PI*2+r(-.12,.12), dist=n===0?r(50,85):r(30,62);
+        h+='<i style="--dx:'+(Math.cos(w)*dist).toFixed(0)+'px;--dy:'+(Math.sin(w)*dist).toFixed(0)+'px;--c:'+(k%3?c:c2)+'"></i>'; }
+      h+='</span></span>';
     });
+    h+='<p class="lk-gruss">Happy New Year</p>';
     f.innerHTML=h;
   }
 })();
