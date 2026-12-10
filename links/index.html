@@ -53,7 +53,7 @@
   .lk-stern::after{ content:""; position:absolute; inset:44%; border-radius:50%;
     background:#FFFBEE; box-shadow:0 0 4px 1px rgba(255,240,200,0.9), 0 0 10px 3px rgba(232,205,140,0.35); }
   /* ===== Jahreszeit: per Datum im Skript unten (body data-zeit) =====
-     bis 29.12. weihnacht (Girlande + Schnee), 30.12.–04.01. silvester (Raketen), ab 05.01. nur Sterne */
+     bis 30.12. weihnacht (Girlande + Schnee), 31.12.–04.01. silvester (Raketen), ab 05.01. nur Sterne */
   .lk-girlande, .lk-schnee, .lk-feuerwerk{ display:none; }
   body[data-zeit="weihnacht"] .lk-girlande{ display:block; }
   body[data-zeit="weihnacht"] .lk-schnee{ display:block; }
@@ -93,9 +93,17 @@
     color:transparent; background:linear-gradient(100deg,#E3C47F 0%,#F6E7BE 30%,#FFFFFF 47%,#FFF8E0 53%,#F6E7BE 70%,#E3C47F 100%) 0 0/260% 100%; -webkit-background-clip:text; background-clip:text; filter:drop-shadow(0 0 7px rgba(243,223,168,0.85)) drop-shadow(0 0 22px rgba(232,205,140,0.5));
     opacity:0; animation:lk-gruss-ein 1.8s cubic-bezier(.2,.8,.3,1) forwards 1.75s, lk-flimmern 2.7s steps(1,end) infinite 3.6s, lk-schimmer 3.4s ease-in-out infinite 2.2s; }
   @keyframes lk-gruss-ein{ 0%{ opacity:0; transform:translate(-50%,-50%) rotate(-9deg) scale(.1); } 35%{ opacity:1; } 100%{ opacity:1; transform:translate(-50%,-50%) rotate(-9deg) scale(1); } }
+  /* Wunderkerzen-Funken an den Buchstaben */
+  .lk-funk{ position:absolute; width:2px; height:2px; border-radius:50%; background:#FFFDF2;
+    box-shadow:0 0 3px 1px rgba(255,244,210,0.95), 0 0 7px 2px rgba(243,223,168,0.55); opacity:0;
+    animation:lk-spruehen var(--d,.8s) ease-out infinite; animation-delay:var(--v,0s); }
+  .lk-funk::after{ content:""; position:absolute; left:50%; top:50%; width:var(--s,7px); height:1px;
+    background:linear-gradient(90deg, rgba(255,246,220,0.9), transparent); transform-origin:0 50%; transform:rotate(var(--w,0deg)); }
+  @keyframes lk-spruehen{ 0%{ opacity:0; transform:translate(0,0) scale(.6); } 12%{ opacity:1; transform:translate(0,0) scale(1.3); }
+    100%{ opacity:0; transform:translate(var(--dx),var(--dy)) scale(.3); } }
   @keyframes lk-flimmern{ 0%{ opacity:1; } 7%{ opacity:.78; } 11%{ opacity:1; } 31%{ opacity:.9; } 34%{ opacity:.62; } 37%{ opacity:1; } 58%{ opacity:.85; } 61%{ opacity:1; } 79%{ opacity:.7; } 81%{ opacity:.95; } 84%{ opacity:.8; } 87%{ opacity:1; } 100%{ opacity:1; } }
   @keyframes lk-schimmer{ 0%{ background-position:100% 0; } 100%{ background-position:0 0; } }
-  @media (prefers-reduced-motion: reduce){ .lk-flocke,.lk-kugel{ animation:none; } .lk-flocke{ top:auto; } .lk-spur,.lk-knall i{ animation:none; } .lk-gruss{ animation:none; opacity:1; transform:translate(-50%,-50%) rotate(-9deg); } }
+  @media (prefers-reduced-motion: reduce){ .lk-flocke,.lk-kugel{ animation:none; } .lk-flocke{ top:auto; } .lk-spur,.lk-knall i{ animation:none; } .lk-gruss{ animation:none; opacity:1; transform:translate(-50%,-50%) rotate(-9deg); } .lk-funk{ animation:none; display:none; } }
   @keyframes lk-drehen{ to{ transform:rotate(360deg); } }
   @keyframes lk-atmen{ 0%,100%{ opacity:.55; transform:scale(.97); } 50%{ opacity:1; transform:scale(1.04); } }
   @keyframes lk-funkeln{ 0%,100%{ opacity:0; transform:scale(.5) rotate(0deg); } 40%{ opacity:1; transform:scale(1) rotate(20deg); } 55%{ opacity:.35; transform:scale(.8) rotate(30deg); } 70%{ opacity:.9; } }
@@ -194,7 +202,7 @@
 (function(){
   var d=new Date(), m=d.getMonth()+1, t=d.getDate();
   var q=new URLSearchParams(location.search).get('zeit');
-  var zeit = q || ((m===12 && t<=29) ? 'weihnacht' : ((m===12 && t>=30) || (m===1 && t<=4)) ? 'silvester' : '');
+  var zeit = q || ((m===12 && t<=30) ? 'weihnacht' : ((m===12 && t>=31) || (m===1 && t<=4)) ? 'silvester' : '');
   if(!zeit) return;
   document.body.setAttribute('data-zeit', zeit);
   function r(a,b){ return a+Math.random()*(b-a); }
@@ -214,7 +222,10 @@
         h+='<i style="--dx:'+(Math.cos(w)*dist).toFixed(0)+'px;--dy:'+(Math.sin(w)*dist).toFixed(0)+'px;--c:'+(k%3?c:c2)+'"></i>'; }
       h+='</span></span>';
     });
-    h+='<p class="lk-gruss">Happy New Year</p>';
+    var fk='';
+    for(var k=0;k<46;k++){ var w=r(0,360), len=r(6,18), rad=w*Math.PI/180;
+      fk+='<span class="lk-funk" aria-hidden="true" style="left:'+r(2,98).toFixed(1)+'%;top:'+r(25,85).toFixed(1)+'%;--dx:'+(Math.cos(rad)*len).toFixed(1)+'px;--dy:'+(Math.sin(rad)*len).toFixed(1)+'px;--w:'+w.toFixed(0)+'deg;--s:'+r(4,9).toFixed(0)+'px;--d:'+r(.45,1.1).toFixed(2)+'s;--v:-'+r(0,1.2).toFixed(2)+'s"></span>'; }
+    h+='<p class="lk-gruss"><span>Happy New Year</span>'+fk+'</p>';
     f.innerHTML=h;
   }
 })();
