@@ -143,6 +143,18 @@
   .lk-kachel.erste .lk-d{ color:var(--on-deep-muted); }
   .lk-kachel.erste .lk-pfeil{ color:var(--on-deep); }
   .lk-marke{ display:inline-block; font-family:"Jost", sans-serif; font-style:normal; font-size:0.7812rem; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px; color:var(--on-deep-muted); }
+  .lk-hinweis{ text-align:center; padding:18px 0 14px; background:radial-gradient(ellipse 70% 60% at 50% 50%, rgba(226,196,128,0.16), rgba(226,196,128,0) 72%); }
+  .lk-hinweis .lk-hw-titel{ color:#EBD9AE; text-shadow:0 0 18px rgba(226,196,128,0.35); }
+  .lk-hinweis .lk-hw-datum{ animation:lk-pille 4s ease-in-out infinite; }
+  @keyframes lk-pille{ 0%,100%{ box-shadow:0 0 0 rgba(226,196,128,0); } 50%{ box-shadow:0 0 16px rgba(226,196,128,0.45); } }
+  @media (prefers-reduced-motion: reduce){ .lk-hinweis .lk-hw-datum{ animation:none; } }
+  .lk-hinweis a{ display:inline-block; padding:8px 14px; color:var(--ink); text-decoration:none; border-radius:16px; }
+  .lk-hinweis a:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+  .lk-hw-datum{ display:inline-block; padding:6px 16px; border:1px solid var(--accent); border-radius:999px; background:rgba(155,176,139,0.14); font-family:"Jost", sans-serif; font-weight:600; font-size:0.8125rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--on-deep); margin-bottom:6px; }
+  .lk-hw-titel{ display:block; font-family:"Cormorant Garamond", serif; font-style:italic; font-weight:600; font-size:1.5rem; line-height:1.2; margin:4px 0 6px; }
+  .lk-hw-mehr{ display:block; font-family:"Jost", sans-serif; font-size:0.9375rem; color:var(--ink); }
+  .lk-hw-link{ display:inline-block; margin-top:6px; font-weight:600; color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+  .lk-hinweis a:hover .lk-hw-link{ color:var(--ink); }
 
   .lk-web{ display:block; text-align:center; margin:30px auto 0; padding:14px 20px; border:1px solid var(--line-strong); border-radius:999px; font-family:"Jost", sans-serif; font-size:0.875rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink); text-decoration:none; transition:background .2s ease; }
   .lk-web:hover{ background:var(--panel-2); }
@@ -172,7 +184,7 @@
   </header>
 
   <ul class="lk-liste">
-    <li>
+    <li id="lk-advent">
       <a class="lk-kachel erste" href="../adventskalender/">
         <img src="../assets/media/newsletter-adventskalender.jpg" alt="" width="800" height="800">
         <span class="lk-text">
@@ -181,6 +193,13 @@
           <span class="lk-d">24 Türchen zum Durchatmen, jeden Tag fünf Minuten</span>
         </span>
         <svg class="lk-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </li>
+    <li id="lk-abend" class="lk-hinweis">
+      <a href="../abend/">
+        <span class="lk-hw-datum">Di 29.12. · 19 Uhr · online</span>
+        <span class="lk-hw-titel">Was darf gehen, was darf bleiben</span>
+        <span class="lk-hw-mehr">Ein Abend zum Jahresende, kostenlos.<br><span class="lk-hw-link">Hier anmelden</span></span>
       </a>
     </li>
     <li>
@@ -220,6 +239,17 @@
 <footer class="lk-fuss">
   <a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a>
 </footer>
+<script>
+/* Abend-Hinweis nach Datum: bis 29.12., Adventskalender-Kachel bis 24.12. Vorschau: ?heute=2026-12-26 */
+(function(){
+  var q=new URLSearchParams(location.search).get('heute');
+  var d=q?new Date(q+'T12:00:00'):new Date();
+  var heute=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+  var advent=document.getElementById('lk-advent'), abend=document.getElementById('lk-abend');
+  if(heute>20261229 && abend) abend.remove();
+  if(heute>20261224 && advent) advent.remove();
+})();
+</script>
 <script>
 (function(){
   var d=new Date(), m=d.getMonth()+1, t=d.getDate();
