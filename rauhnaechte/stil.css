@@ -1,0 +1,30 @@
+@font-face{font-family:Corm;src:url(/rauhnaechte/begleitung/fonts/CormorantGaramond-400-normal-latin.woff2);font-display:swap}
+@font-face{font-family:Corm;font-style:italic;src:url(/rauhnaechte/begleitung/fonts/CormorantGaramond-400-italic-latin.woff2);font-display:swap}
+@font-face{font-family:Jost;src:url(/rauhnaechte/begleitung/fonts/Jost-400-normal-latin.woff2);font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#E4EBE6;font:400 1.3rem/1.55 Corm,Georgia,serif;overflow-x:hidden;background:radial-gradient(60rem 34rem at 50% -6rem,#2C5557 0,transparent 70%),linear-gradient(#142C30,#0B1A1E 60%,#081316)}
+.licht{position:fixed;left:0;top:0;width:30rem;height:30rem;margin:-15rem 0 0 -15rem;pointer-events:none;border-radius:50%;background:radial-gradient(circle,rgba(246,205,130,.26),rgba(226,170,90,.08) 38%,transparent 68%);transform:translate(50vw,30vh);transition:transform 1.4s cubic-bezier(.2,.7,.2,1);mix-blend-mode:screen;z-index:3}
+main{position:relative;z-index:1;max-width:62rem;margin:auto;padding:1.4rem 1.25rem 3rem}
+.marke{font:400 1rem Jost,sans-serif;color:#A9BFBC;text-decoration:none}
+h1,h2{font-weight:400;line-height:1.08;margin:0 0 1rem;text-wrap:balance}h1{font-size:clamp(2.6rem,7.5vw,4.4rem)}h2{font-size:clamp(2rem,5vw,2.9rem)}em{color:#F0CB8C}
+p{margin:0 0 1.1rem;max-width:33rem;text-wrap:pretty}
+.auf{display:grid;grid-template-columns:1.05fr 1fr;gap:3rem;align-items:center;margin:3.5rem 0 7rem}
+.karten{position:relative;aspect-ratio:1/1.05}
+.karten span{position:absolute;width:48%;border-radius:12px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.6)}
+.karten span::after{content:"";position:absolute;inset:4%;border:1px solid rgba(240,203,140,.75);border-radius:7px}
+.karten img{display:block;width:100%}
+.karten span:nth-child(1){left:0;top:10%;transform:rotate(-9deg)}.karten span:nth-child(2){right:0;top:16%;transform:rotate(10deg)}.karten span:nth-child(3){left:26%;top:0;transform:rotate(1deg)}
+.zwei{display:grid;grid-template-columns:1fr 1.05fr;gap:3rem;align-items:center;margin:0 0 7rem}
+.feuerbild{position:relative;-webkit-mask:radial-gradient(closest-side,#000 66%,transparent);mask:radial-gradient(closest-side,#000 66%,transparent);transform:scale(1.12)}.feuerbild img{display:block;width:100%;height:auto}.feuerbild canvas{position:absolute;inset:0;width:100%;height:100%}
+.warum{text-align:center;margin:0 auto 6.5rem;max-width:38rem}.warum p{margin-inline:auto}.knopf.still{background:none;color:#E4EBE6;box-shadow:inset 0 0 0 1px rgba(240,203,140,.55)}
+.dreh{grid-template-columns:1.25fr 1fr}.beispiel{margin:0;background:rgba(15,38,43,.55);border-radius:16px;padding:1.4rem;box-shadow:inset 0 0 0 1px rgba(240,203,140,.28)}.beispiel img{display:block;width:62%;margin:0 auto 1.1rem;border-radius:10px;box-shadow:0 16px 36px rgba(0,0,0,.5)}.beispiel small{display:block;font:400 .9rem Jost,sans-serif;color:#A9BFBC}.beispiel strong{display:block;font-weight:400;font-size:1.6rem;color:#F0CB8C;margin:.1rem 0 .4rem}
+.kauf{text-align:center;margin:0 auto 4rem}.kauf p{margin-inline:auto}
+.knopf{display:inline-block;font:400 1.05rem/1.2 Jost,sans-serif;background:#F0CB8C;color:#10262A;text-decoration:none;border-radius:99px;padding:1.05rem 2rem;margin:.6rem 0 1.4rem}
+.danke{align-items:start;margin-top:4rem}.danke ul,.danke ol{margin:0;padding:0;list-style:none}.danke li{padding:.75rem 0;border-top:1px solid rgba(240,203,140,.22)}.danke strong{display:block;font-weight:400;color:#F0CB8C}
+.klein{font:400 .95rem/1.6 Jost,sans-serif;color:#A9BFBC}.klein a,footer a{color:inherit}
+:focus-visible{outline:2px solid #F0CB8C;outline-offset:4px}
+footer{position:relative;z-index:1;text-align:center;padding:0 1.25rem 3rem;color:#A9BFBC;font:400 .9rem/1.7 Jost,sans-serif}
+@media(max-width:46rem){.auf,.zwei,.dreh{grid-template-columns:1fr;gap:2rem;margin-bottom:5rem}.auf{margin-top:2.2rem}}
+@media(prefers-reduced-motion:reduce){.licht{transition:none}}
+
+.feuerplatz{text-align:center}.feuerton{position:relative;margin-top:.4rem;font:400 1rem Jost,sans-serif;color:#E4EBE6;background:rgba(8,20,23,.55);border:1px solid rgba(240,203,140,.5);border-radius:99px;padding:.7rem 1.4rem;cursor:pointer}.feuerton:hover,.feuerton:focus-visible,.feuerton[aria-pressed=true]{border-color:#F0CB8C;color:#F0CB8C}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="app.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="theme-color" content="#142C30"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Rauhnächte"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><script>if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))document.querySelector("link[rel=manifest]").remove()</script>
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><title>Deine Begleitung durch die Rauhnächte</title>
+<style>
+@font-face{font-family:Corm;src:url(fonts/CormorantGaramond-400-normal-latin.woff2);font-display:swap}
+@font-face{font-family:Corm;font-style:italic;src:url(fonts/CormorantGaramond-400-italic-latin.woff2);font-display:swap}
+@font-face{font-family:Jost;src:url(fonts/Jost-400-normal-latin.woff2);font-display:swap}
+@font-face{font-family:Hand;src:url(fonts/ReenieBeanie.ttf);font-display:swap}
+:root{--tinte:#35261A;--gold:#F0CB8C;--hell:#E4EBE6;--leise:#A9BFBC;--tief:#081316}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--hell);font:400 1.2rem/1.55 Corm,Georgia,serif;overflow-x:hidden;
+ background:radial-gradient(60rem 34rem at 50% -6rem,#2C5557 0,transparent 70%),linear-gradient(#142C30,#0B1A1E 60%,var(--tief)) fixed}
+.nebel{position:fixed;inset:-20%;pointer-events:none;filter:blur(50px);opacity:.32;background:radial-gradient(40% 18% at 25% 65%,#6F9C98,transparent),radial-gradient(45% 16% at 75% 40%,#4C7B7C,transparent);animation:zieh 40s ease-in-out infinite alternate}
+@keyframes zieh{to{transform:translate(8%,-4%)}}
+#licht{position:fixed;left:0;top:0;width:26rem;height:26rem;margin:-13rem 0 0 -13rem;pointer-events:none;border-radius:50%;background:radial-gradient(circle,rgba(246,205,130,.3),rgba(226,170,90,.09) 38%,transparent 68%);transform:translate(50vw,20vh);transition:transform 1.8s cubic-bezier(.2,.7,.2,1);mix-blend-mode:screen;z-index:4}
+main{position:relative;z-index:2;max-width:46rem;margin:auto;padding:4.5rem 1.25rem 4rem;text-align:center}
+h1,h2{font-weight:400;line-height:1.1;margin:0 0 .8rem;text-wrap:balance}h1{font-size:clamp(2.3rem,7vw,3.6rem)}h2{font-size:clamp(1.8rem,5vw,2.5rem)}em{color:var(--gold)}
+p{max-width:33rem;margin:0 auto 1rem;text-wrap:pretty}.leise{color:var(--leise);font-size:1.08rem}
+button{font:inherit;color:inherit;cursor:pointer}
+.knopf{font:400 1rem/1.2 Jost,sans-serif;background:var(--gold);color:#10262A;border:0;border-radius:99px;padding:.95rem 1.7rem;margin:.6rem .3rem}
+.knopf.still{background:none;color:var(--hell);box-shadow:inset 0 0 0 1px rgba(240,203,140,.55)}
+.knopf:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+#musik{position:absolute;z-index:6;right:1rem;top:1rem;margin:0;padding:.7rem 1.1rem;background:rgba(8,19,22,.6)}
+section{margin:0 auto 4rem}
+#wuensche{margin:2.2rem 0}
+.blatt{position:relative;filter:drop-shadow(0 2px 1px rgba(0,0,0,.35)) drop-shadow(0 12px 14px rgba(0,0,0,.42));transform:rotate(var(--r,0deg));transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.blatt::before,.pap{background:linear-gradient(100deg,rgba(116,78,36,.42),rgba(150,108,58,.14) 14%,rgba(150,108,58,.1) 82%,rgba(108,70,30,.46)),url(papier/papier.webp) 50% var(--py,50%)/cover;background-blend-mode:multiply}
+.blatt::before{content:"";position:absolute;inset:0;clip-path:var(--riss)}
+.blatt::after{content:"";position:absolute;inset:0;z-index:-1;clip-path:var(--faser);background:linear-gradient(#F8F0DF,#EADCC0)}
+.blatt{isolation:isolate}.pap{clip-path:var(--riss)}
+.wunsch{display:flex;gap:.8rem;align-items:center;text-align:left;padding:1.05rem 1.7rem 1.05rem 1.1rem;margin:0 0 -.1rem;color:var(--tinte)}
+.wunsch:focus-within{transform:rotate(0) scale(1.025);z-index:2}
+.wunsch label{align-self:flex-start;padding-top:.75rem;position:relative;font:1.7rem/1 Hand,cursive;color:#7A5430;width:1.7rem;text-align:right}
+.wunsch textarea{display:block;position:relative;flex:1;min-width:0;min-height:0;max-width:none;resize:none;overflow:hidden;background:none;border:0;border-radius:0;color:var(--tinte);font:2rem/1.1 Hand,cursive;padding:.5rem 0}
+.wunsch textarea:focus{outline:0}.pap.lang{font-size:1.25rem}.wunsch ::placeholder{color:#806444;opacity:1}
+.offen{max-width:26rem;margin:1.6rem auto 2rem;padding:2.6rem 2rem;color:var(--tinte);font:2.5rem/1.15 Hand,cursive;overflow-wrap:anywhere}.offen span{position:relative;white-space:pre-wrap}.offen.lang{max-width:34rem;font-size:1.9rem;text-align:left;padding:2.6rem}
+#falz{position:relative;height:30rem;max-width:36rem;margin:0 auto;perspective:1100px}
+.falt{position:absolute;left:50%;top:7rem;perspective:620px;filter:drop-shadow(0 14px 14px rgba(0,0,0,.45))}
+#aufgehen{position:relative;height:22rem;max-width:36rem;margin:1rem auto;perspective:1100px}#aufgehen::before{content:"";position:absolute;inset:-3rem 0;background:radial-gradient(closest-side,rgba(240,203,140,.42),transparent);opacity:0;transition:opacity 2.6s}#aufgehen.licht::before{opacity:1}
+.einzeln{max-width:32rem;margin:1.5rem auto 0;padding-top:1.3rem;border-top:1px solid rgba(240,203,140,.22)}.einzeln h4{margin:0 0 .35rem;font:500 1.2rem/1.3 inherit;font-family:inherit;color:var(--gold)}.einzeln p{margin:0}
+.kommt{opacity:0;transform:translateY(26px);transition:opacity 1.1s,transform 1.1s}.kommt.da{opacity:1;transform:none}
+.klappe{position:absolute;transform-style:preserve-3d}.klappe>i{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.klappe>i+i{transform:var(--um)}.klappe>i+i::after{content:"";position:absolute;inset:0;background:rgba(80,50,20,.16)}
+.pap{position:absolute;display:flex;align-items:center;justify-content:center;padding:0 1.4rem;color:var(--tinte);font:1.9rem/1.05 Hand,cursive;font-style:normal;text-align:center;overflow-wrap:anywhere}
+.packen{position:absolute;left:50%;top:0;width:7.4rem;height:5.6rem;margin-left:-3.7rem;background:var(--z) center/contain no-repeat;filter:drop-shadow(0 7px 7px rgba(0,0,0,.5))}
+textarea{flex:1;width:100%;background:none;color:var(--hell);font:inherit;font-size:1.25rem}
+::placeholder{color:#7F9A98}
+#weg{display:block;width:100%;height:auto;margin:1rem 0 2.5rem;overflow:visible}
+#weg text{font:400 13px Jost,sans-serif;fill:var(--leise);text-anchor:middle}
+#weg g[role=button]{cursor:pointer}@media(max-width:36rem){#weg text{font-size:21px}}
+.zettel{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem .7rem;margin:1.4rem auto;max-width:38rem}
+.zettel button,.zettel i{width:7rem;height:5.4rem;border:0;padding:0;background:var(--z) center/contain no-repeat;filter:drop-shadow(0 8px 8px rgba(0,0,0,.5));transform:rotate(var(--r));transition:transform .3s,filter .3s}
+@media(max-width:36rem){.zettel button,.zettel i{width:5.7rem;height:4.5rem}}
+.zettel button:hover,.zettel button:focus-visible{transform:rotate(var(--r)) translateY(-8px) scale(1.06);filter:drop-shadow(0 16px 12px rgba(0,0,0,.5)) brightness(1.08)}
+#feuer{display:block;width:min(100%,26rem);aspect-ratio:6/7;touch-action:none;cursor:grab;margin:0 auto}
+#tisch{position:relative;height:25rem;margin:1rem auto;touch-action:manipulation}
+.grund{position:absolute;left:50%;bottom:-1.5rem;width:min(112%,42rem);aspect-ratio:4/3;transform:translateX(-50%);opacity:0;transition:opacity 1.1s;background:center/cover;-webkit-mask:radial-gradient(closest-side,#000 62%,transparent);mask:radial-gradient(closest-side,#000 62%,transparent)}.grund.da{opacity:1}.grund.boden{background-image:url(papier/boden.webp)}.grund.schoss{background-image:url(papier/schoss.webp)}
+#schritt h3{font-size:1.35rem;font-weight:500;margin:1.6rem 0 .3rem;color:var(--gold)}
+#auswertung{margin:3.5rem auto 3rem;max-width:36rem}#auswertung section{margin:0 0 2.8rem}#auswertung p{margin-inline:auto}#auswertung .satz{font-style:italic;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1.2;color:var(--gold)}
+.drei{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin:.8rem auto 1rem;max-width:27rem}.drei .bild{display:block;position:relative;aspect-ratio:2/3.24;border-radius:10px;overflow:hidden;background:rgba(15,38,43,.6);box-shadow:inset 0 0 0 1px rgba(240,203,140,.3)}.drei .seite{box-shadow:none}.drei .kopf{transform:rotate(180deg)}.drei .name{font-size:.95rem}.drei small{display:block;opacity:.8;font-size:.95rem;margin-top:.3rem}
+.seite>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ohne{position:absolute;inset:0;opacity:.38}.jahr{align-items:start}
+.jahr small{display:block;opacity:.75;font-size:.85rem}
+.karte{position:absolute;left:50%;top:50%;width:9.4rem;height:15.2rem;margin:-7.6rem 0 0 -4.7rem;border:0;padding:0;background:none;perspective:1200px;transform:translate(var(--x,0),var(--y,0)) rotate(var(--w,0deg));transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.karte .innen{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.3,.7,.2,1)}
+.karte.auf .innen{transform:rotateY(180deg)}
+.seite{position:absolute;inset:0;border-radius:10px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#0F262B;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.vorn{transform:rotateY(180deg)}.vorn img{width:100%;height:100%;object-fit:cover;display:block}
+.vorn::after{content:"";position:absolute;inset:4%;border:1px solid rgba(240,203,140,.75);border-radius:6px}
+.name{position:absolute;left:4%;right:4%;bottom:3%;padding:2rem .2rem .55rem;background:linear-gradient(transparent,rgba(6,15,18,.95) 60%);font-size:1.18rem;line-height:1.1}
+.name small{display:block;font:400 .8rem Jost,sans-serif;color:var(--gold)}
+.faecher .karte{width:6.4rem;height:10.4rem;margin:-5.2rem 0 0 -3.2rem}.faecher .karte:hover,.faecher .karte:focus-visible{z-index:3}
+.gross .karte{width:14.6rem;height:23.6rem;margin:-11.8rem 0 0 -7.3rem}
+.jahr{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.2rem,1fr));gap:1.4rem 1rem}
+.jahr button{background:none;border:0;padding:0}.jahr .bild{display:block;position:relative;aspect-ratio:2/3.24;border-radius:10px;overflow:hidden;background:rgba(15,38,43,.6);box-shadow:inset 0 0 0 1px rgba(240,203,140,.3)}
+.jahr .bild .seite{box-shadow:none}.jahr .kopf{transform:rotate(180deg)}
+.jahr .name{font-size:1rem}
+textarea{border:1px solid rgba(240,203,140,.3);border-radius:8px;padding:.8rem;min-height:6rem;max-width:33rem}
+#tipp{max-width:35rem;margin:2.4rem auto;padding:1.5rem 1.2rem .6rem;border-top:1px solid rgba(240,203,140,.3);border-bottom:1px solid rgba(240,203,140,.3)}#tipp h2{font-size:1.7rem}
+#login{max-width:24rem;margin:1.5rem auto;text-align:left}#login label{display:block;margin:1rem 0 .3rem}#login input{width:100%;font:400 1.1rem Jost,sans-serif;color:var(--hell);background:rgba(8,19,22,.5);border:1px solid rgba(240,203,140,.45);border-radius:8px;padding:.9rem}#login .knopf{width:100%;margin:1.2rem 0 0}#login p{text-align:center;margin:1rem 0 0;min-height:1.6em}
+#app{margin:3rem auto;padding:1.8rem 1.2rem;border:1px solid rgba(240,203,140,.3);border-radius:14px;background:rgba(8,19,22,.4)}#app h2{font-size:1.7rem}#appweg{text-align:left;max-width:27rem;margin:1rem auto 0;padding-left:1.4rem}#appweg li{margin:.5rem 0}
+@supports(padding:max(0px)){main{padding-top:calc(4.5rem + env(safe-area-inset-top))}#musik{top:calc(1rem + env(safe-area-inset-top))}footer{padding-bottom:calc(3rem + env(safe-area-inset-bottom))}}
+::placeholder{color:#A9BFBC;opacity:.85}.themen{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;max-width:38rem;margin:0 auto 2rem}.thema{font:400 1rem/1.3 Jost,sans-serif;color:var(--hell);background:rgba(8,19,22,.5);border:1px solid rgba(240,203,140,.4);border-radius:99px;padding:.8rem 1.2rem;cursor:pointer}.thema[aria-pressed=true]{background:var(--gold);color:#10262A;border-color:var(--gold)}
+.seiten{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 2rem;max-width:33rem;margin:1.4rem auto}.seiten>div{padding-top:.7rem;border-top:1px solid rgba(240,203,140,.25)}.seiten>.an{border-top:2px solid var(--gold)}.seiten h3{margin:0 0 .3rem}.seiten p{margin:0}@media(max-width:480px){.seiten{grid-template-columns:1fr}}
+footer{position:relative;z-index:2;text-align:center;padding:0 1.25rem 3rem;color:var(--leise);font:400 .9rem/1.6 Jost,sans-serif}footer a{color:inherit}
+@media(prefers-reduced-motion:reduce){.nebel{animation:none}.karte,.karte .innen,#licht{transition-duration:.01s}}
+#druck{display:none}
+@media print{body{background:#fff;color:#222;font-size:12pt}body>*{display:none!important}body>#druck{display:block!important}#druck h1{font-size:26pt;margin:0 0 4mm}#druck em{color:#8A6425}#druck p{max-width:none;margin:0 0 2mm}
+#druck article{display:grid;grid-template-columns:26mm 1fr;gap:6mm;break-inside:avoid;margin:0 0 6mm;padding-top:4mm;border-top:.3mm solid #ccb58c}#druck img{width:26mm;border-radius:2mm}#druck img.kopf{transform:rotate(180deg)}#druck h2{font-size:15pt;margin:0 0 1mm}#druck section{break-inside:avoid;margin:0 0 5mm}#druck .satz{font-size:16pt;font-style:italic}#druck .notiz{font-style:italic;white-space:pre-wrap}}
+</style></head><body>
+<div class="nebel"></div><div id="licht"></div>
+<button class="knopf still" id="musik" aria-pressed="false">Musik an</button>
+<main>
+<section id="zu" hidden><h1>Schön, dass <em>du da bist</em></h1><p>Melde dich mit der E-Mail von deinem Kauf und deinem Code an. Beides steht in deiner Mail von mir.</p>
+<form id="login" novalidate><label for="lmail">E-Mail</label><input id="lmail" name="username" type="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false">
+<label for="lcode">Code</label><input id="lcode" name="password" type="text" autocomplete="current-password" autocapitalize="characters" spellcheck="false" placeholder="RAUH-XXXX-XXXX">
+<button class="knopf">Anmelden</button><p id="loginmeldung" class="leise" role="status"></p><button type="button" class="knopf still" id="vergessen">Login noch mal schicken</button></form></section>
+
+<section id="anfang" hidden>
+<h1>Deine Begleitung durch <em>die Rauhnächte</em></h1>
+<p>Schreib 13 Wünsche für dein neues Jahr auf. Danach werden sie gefaltet und gemischt, und jeden Tag geht einer ins Feuer, ohne dass du siehst, welcher es war.</p>
+<p>Zwölf gibst du ab. Der dreizehnte bleibt übrig, und um den kümmerst du dich selbst.</p>
+<p>Leg die Hand auf deinen Bauch und schreib auf, was du wirklich brauchst. Das muss nicht schön klingen und auch keinem gefallen.</p>
+<div id="tipp"><h2>So findest du <em>deine Wünsche</em></h2>
+<p>Wünsch dir etwas, das man nicht kaufen kann. Es geht darum, wie du dich fühlen und wie du leben willst.</p>
+<p>Steht da „Ich wünsche mir ein neues Auto“, dann frag dich, welches Gefühl dahintersteckt. Vielleicht wird daraus: <em>„Ich wünsche mir, dass ich mich frei fühle und einfach losfahren kann.“</em></p>
+<p>Schreib jeden Wunsch für dich selbst. Was die anderen tun sollen, liegt nicht in deiner Hand, dein eigenes Leben schon.</p></div>
+<form id="wuensche"></form>
+<p class="leise">Deine Wünsche werden verschlüsselt gespeichert, und ich lese sie nicht. Mit deinem Login findest du sie auf jedem Gerät wieder.</p><p class="leise" id="ohnenetz" hidden>Ich konnte gerade nicht nachsehen, ob du schon angefangen hast. Hast du auf einem anderen Gerät schon Wünsche aufgeschrieben, dann lade die Seite gleich noch mal.</p>
+<button class="knopf" id="falten">Wünsche falten</button><p id="fehlt" class="leise" role="status"></p>
+</section>
+
+<section id="falten-buehne" hidden><h1>Jeder Wunsch <em>wird gefaltet</em></h1><p id="falttext" role="status">Schau ihnen noch mal zu, gleich weißt du nicht mehr, welcher welcher ist.</p><div id="falz" aria-hidden="true"></div></section>
+
+<section id="abend" hidden>
+<h1 id="titel"></h1><p id="unter"></p>
+<svg id="weg" viewBox="0 0 640 200" role="group" aria-label="Deine zwölf Nächte"></svg>
+<div id="schritt" aria-live="polite"></div>
+</section>
+
+<section id="jahr" hidden><h2>Deine Karten <em>für das neue Jahr</em></h2><div class="jahr" id="jahrkarten"></div><p style="margin-top:2rem">Heb dir deine Karten auf. Am Ende vom Jahr schaust du noch mal drauf und siehst, was wirklich passiert ist.</p><button class="knopf still" id="mitnehmen">Karten und Notizen sichern</button></section>
+<aside id="app" hidden><h2>Leg sie dir <em>aufs Handy</em></h2><p>Dann öffnest du deine Rauhnächte jeden Abend mit einem Tipp, wie eine App.<span id="appvorher"> Mach das am besten gleich, bevor du deine Wünsche aufschreibst.</span></p><button type="button" class="knopf still" id="appknopf">Als App aufs Handy</button><ol id="appweg" hidden></ol></aside>
+</main>
+<footer>Die Karten sagen dir nicht die Zukunft voraus. Sie sind ein Spiegel, hinschauen darfst du selbst.<br>Die Bilder sind mit KI entstanden.<br>© 2026 Mareike Krohnen · Rooted Feminine™<br><a href="https://mareikekrohnen.de/impressum/">Impressum</a> · <a href="https://mareikekrohnen.de/datenschutz/">Datenschutz</a></footer>
+<script src="rauch.js"></script><script src="karten.js"></script><script src="fuerdich.js"></script><script src="app.js"></script>
+<script>if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/probe=kauf|login/.test(location.search)){var v=document.createElement("script");v.src="/probe/weg/leiste.js";document.body.append(v)}</script>
+</body></html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Schön, dass du dabei bist | Mareike Krohnen</title><link rel="stylesheet" href="../stil.css"></head><body><div class="licht" id="licht"></div><main>
+<a class="marke" href="/">Mareike Krohnen</a>
+<div class="kauf" style="margin-top:5rem" aria-live="polite"><h1>Schön, dass <em>du dabei bist</em></h1>
+<p id="text">Einen Moment, ich hole deinen Link.</p><a class="knopf" id="link" hidden>Meine 13 Wünsche aufschreiben</a>
+<p id="login" hidden></p><p class="klein" id="klein" hidden>Link und Login hast du auch per Mail. Damit meldest du dich auf jedem Gerät an, und deine Wünsche und Karten sind da.</p></div>
+<div class="zwei danke"><div><h2>Das gehört <em>jetzt dir</em></h2>
+<ul><li>13 Zettel für das, was du wirklich brauchst</li><li>Zwölf Nächte, in denen du einen Wunsch ins Feuer gibst und eine Karte ziehst</li><li>Ein Schritt für jeden Monat im neuen Jahr</li><li>Am 6. Januar dein dreizehnter Wunsch und die Auswertung für dein ganzes Jahr</li></ul></div>
+<div><h2>So geht es <em>weiter</em></h2>
+<ol><li><strong>Heute</strong>Öffne deinen Link, leg dir die Rauhnächte als App aufs Handy und schreib deine 13 Wünsche auf. Dann faltest du sie zusammen.</li><li><strong>Ab dem 25. Dezember</strong>Komm jeden Abend zurück, zünde einen Zettel an und zieh deine Karte. Jeden Tag geht ein Wunsch ins Feuer, und eine Karte kommt dazu, verpasste Nächte holst du an den Tagen danach nach.</li><li><strong>Am 6. Januar</strong>Ich schreibe dir. Du machst den letzten Zettel auf und liest deine Auswertung.</li></ol></div></div>
+</main><footer>© 2026 Mareike Krohnen · Rooted Feminine™<br><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a> · <a href="/agb/">AGB</a> · <a href="/widerruf/">Widerruf</a> · <a href="/vertrag-widerrufen/">Vertrag widerrufen</a></footer>
+<script src="../begleitung/rauch.js"></script>
+<script>
+(function(){var t=document.getElementById("text"),sid=new URLSearchParams(location.search).get("sid");
+function hilfe(){t.textContent="Dein Link lässt sich gerade nicht laden. Schau in deine Mails oder schreib mir an info@mareikekrohnen.de, dann bekommst du ihn von mir."}
+if(!sid)return hilfe();
+var lokal=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);(lokal&&sid==="probe"?Promise.resolve({json:function(){return {ok:true,gemailt:true,code:"RAUH-4K9P-2XQ7",link:"/seite/index.html?probe=kauf"}}}):fetch("https://rooted-tarot.rooted-tarot.workers.dev/rauhnacht?sid="+encodeURIComponent(sid))).then(function(r){return r.json()}).then(function(d){if(!d.ok)return hilfe();
+t.textContent="Es hat alles geklappt, und deine Rauhnächte warten auf dich. Such dir einen ruhigen Moment und fang mit deinen Wünschen an.";var a=document.getElementById("link");a.href=d.link;a.hidden=false;if(d.code){var l=document.getElementById("login");l.textContent="Dein Login: die E-Mail von deinem Kauf und der Code "+d.code;l.hidden=false}document.getElementById("klein").hidden=d.gemailt===false}).catch(hilfe)})();
+</script><script>if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){var v=document.createElement("script");v.src="/probe/weg/leiste.js";document.body.append(v)}</script>
+</body></html>
