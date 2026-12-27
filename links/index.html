@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Links | Mareike Krohnen</title>
-<meta name="description" content="Alles von Mareike Krohnen auf einen Blick: Adventskalender, Breathing Bones und die 1:1 Begleitung.">
+<meta name="description" content="Alles von Mareike Krohnen auf einen Blick: Breathing Bones, die 1:1 Begleitung und der WhatsApp-Kanal.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://mareikekrohnen.de/links/">
 <meta property="og:type" content="website">
@@ -184,13 +184,13 @@
   </header>
 
   <ul class="lk-liste">
-    <li id="lk-advent">
-      <a class="lk-kachel erste" href="../adventskalender/">
-        <img src="../assets/media/newsletter-adventskalender.jpg" alt="" width="800" height="800">
+    <li id="lk-rauh">
+      <a class="lk-kachel erste" href="../rauhnaechte/?quelle=bio">
+        <img src="../rauhnaechte/feuer.webp" alt="">
         <span class="lk-text">
-          <span class="lk-marke">Gerade jetzt</span>
-          <span class="lk-t">Adventskalender</span>
-          <span class="lk-d">24 Türchen zum Durchatmen, jeden Tag fünf Minuten</span>
+          <span class="lk-marke">Nur noch bis 31.12.</span>
+          <span class="lk-t">Deine Begleitung durch die Rauhnächte</span>
+          <span class="lk-d">13 Wünsche, ein Feuer und jeden Tag eine Karte</span>
         </span>
         <svg class="lk-pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
@@ -203,7 +203,7 @@
       </a>
     </li>
     <li>
-      <a class="lk-kachel" href="../breathing-bones/">
+      <a class="lk-kachel" id="lk-bb" href="../breathing-bones/?quelle=bio">
         <img class="bb" src="../assets/media/bb-start.jpg" alt="" width="564" height="1000">
         <span class="lk-text">
           <span class="lk-t">Breathing Bones</span>
@@ -240,14 +240,14 @@
   <a href="../impressum/">Impressum</a><a href="../datenschutz/">Datenschutz</a>
 </footer>
 <script>
-/* Abend-Hinweis nach Datum: bis 29.12., Adventskalender-Kachel bis 24.12. Vorschau: ?heute=2026-12-26 */
+/* Nach Datum: Abend-Hinweis bis 29.12., Rauhnächte-Kachel bis 31.12. (Verkaufsende), danach ist Breathing Bones die oberste, dunkle Kachel. Vorschau: ?heute=2027-01-02 */
 (function(){
   var q=new URLSearchParams(location.search).get('heute');
   var d=q?new Date(q+'T12:00:00'):new Date();
   var heute=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
-  var advent=document.getElementById('lk-advent'), abend=document.getElementById('lk-abend');
+  var rauh=document.getElementById('lk-rauh'), bb=document.getElementById('lk-bb'), abend=document.getElementById('lk-abend');
   if(heute>20261229 && abend) abend.remove();
-  if(heute>20261224 && advent) advent.remove();
+  if(heute>20261231){ if(rauh) rauh.remove(); if(bb) bb.classList.add('erste'); }
 })();
 </script>
 <script>
